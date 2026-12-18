@@ -184,7 +184,7 @@
         </select>
       </div>
 
-            <div class="field">
+      <div class="field">
         <label for="style">Portrait Framing</label>
         <select id="style">
           <option value="15">Headshot ($15 base)</option>
@@ -203,7 +203,7 @@
       </div>
 
       <div class="field">
-        <label>Optional Extras</label>
+        <label>Optional Extras (300 DPI printable file included)</label>
         <div class="checks">
           <label class="check-item"><input type="checkbox" id="optComm" value="25"> Commercial Use (+$25)</label>
           <label class="check-item"><input type="checkbox" id="optRush" value="15"> Rush Delivery (+$15)</label>
@@ -211,7 +211,7 @@
       </div>
 
       <div class="result-box">
-        <div class="result-price" id="estPrice">$25</div>
+        <div class="result-price" id="estPrice">$15</div>
         <div class="result-meta" id="estTime">Estimated turnaround: 3 to 5 days</div>
         <div class="cta-row">
           <a href="https://www.fiverr.com/" target="_blank" rel="noopener">Order on Fiverr</a>
@@ -272,7 +272,6 @@
     const petsEl = document.getElementById('pets');
     const styleEl = document.getElementById('style');
     const bgEl = document.getElementById('bg');
-    const optPrint = document.getElementById('optPrint');
     const optComm = document.getElementById('optComm');
     const optRush = document.getElementById('optRush');
 
@@ -282,17 +281,17 @@
       const bg = parseInt(bgEl.value, 10);
       let total = base + (pets - 1) * Math.round(base * 0.75) + bg;
 
-      if (optPrint.checked) total += parseInt(optPrint.value, 10);
       if (optComm.checked) total += parseInt(optComm.value, 10);
       if (optRush.checked) total += parseInt(optRush.value, 10);
 
-      let days = 3 + (pets - 1) * 2 + (bg === 25 ? 2 : 0);
+      let days = base === 15 ? 3 : base === 25 ? 5 : 7;
+      days += (pets - 1) * 2 + (bg === 25 ? 2 : 0);
       if (optRush.checked) days = Math.max(1, days - 2);
 
       document.getElementById('estPrice').textContent = `$${total}`;
       document.getElementById('estTime').textContent = `Estimated turnaround: ${days} to ${days + 2} days`;
     }
-    [petsEl, styleEl, bgEl, optPrint, optComm, optRush].forEach(el => {
+    [petsEl, styleEl, bgEl, optComm, optRush].forEach(el => {
       el.addEventListener('change', calcCommission);
     });
     calcCommission();
