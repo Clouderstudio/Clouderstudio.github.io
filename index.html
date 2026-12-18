@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clouderstudio — Pet Portrait & Illustration</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #0e0e11;
+      color: #f4f4f6;
+      line-height: 1.6;
+      padding: 24px 16px 64px;
+    }
+    .wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      padding: 40px 0 36px;
+    }
+    header h1 {
+      font-size: 2rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    header p {
+      color: #a0a0b0;
+      font-size: 0.98rem;
+      max-width: 520px;
+      margin: 0 auto 24px;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .links a {
+      text-decoration: none;
+      color: #f4f4f6;
+      background: #1c1c24;
+      border: 1px solid #2e2e3a;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .links a:hover {
+      background: #2a2a36;
+      border-color: #55556b;
+    }
+    .section-title {
+      font-size: 1.15rem;
+      margin: 36px 0 16px;
+      color: #e4e4ec;
+      border-bottom: 1px solid #23232e;
+      padding-bottom: 8px;
+    }
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: #16161d;
+      border: 1px solid #252530;
+      border-radius: 14px;
+      overflow: hidden;
+      padding: 12px;
+    }
+    .slider-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      overflow: hidden;
+      user-select: none;
+      background: #0e0e11;
+    }
+    .slider-box img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .img-before { clip-path: inset(0 50% 0 0); }
+    .slider-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #ffffff;
+      box-shadow: 0 0 6px rgba(0,0,0,0.6);
+      pointer-events: none;
+    }
+    .slider-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.92);
+      color: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+      pointer-events: none;
+    }
+    .slider-box input[type="range"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      margin: 0;
+    }
+    .card-caption {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #b0b0c0;
+      display: flex;
+      justify-content: space-between;
+    }
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      color: #6f6f80;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <h1>Clouderstudio</h1>
+      <p>Custom hand-painted semi-realistic pet portraits, digital illustration, and merchandise design.</p>
+      <div class="links">
+        <a href="https://www.fiverr.com/" target="_blank" rel="noopener">Fiverr</a>
+        <a href="https://www.upwork.com/" target="_blank" rel="noopener">Upwork</a>
+        <a href="https://www.behance.net/" target="_blank" rel="noopener">Behance</a>
+        <a href="https://www.patreon.com/" target="_blank" rel="noopener">Patreon</a>
+      </div>
+    </header>
+
+    <h2 class="section-title">Sketch to Final — Interactive Showcase</h2>
+    <div class="slider-grid">
+      <!-- Karya 1 -->
+      <div class="card">
+        <div class="slider-box">
+          <img src="https://clouderstudio.github.io/ClouderstdSlider/Final.jpg" alt="Final Artwork 1">
+          <img src="https://clouderstudio.github.io/ClouderstdSlider/Sketch.jpg" alt="Sketch Artwork 1" class="img-before">
+          <div class="slider-line"></div>
+          <div class="slider-handle">↔</div>
+          <input type="range" min="0" max="100" value="50">
+        </div>
+        <div class="card-caption">
+          <span>Pet Portrait #1</span>
+          <span>Slide Sketch / Final</span>
+        </div>
+      </div>
+
+      <!-- Karya 2 -->
+      <div class="card">
+        <div class="slider-box">
+          <img src="https://clouderstudio.github.io/ClouderstdSlider/final2.jpg" alt="Final Artwork 2">
+          <img src="https://clouderstudio.github.io/ClouderstdSlider/sketch2.jpg" alt="Sketch Artwork 2" class="img-before">
+          <div class="slider-line"></div>
+          <div class="slider-handle">↔</div>
+          <input type="range" min="0" max="100" value="50">
+        </div>
+        <div class="card-caption">
+          <span>Pet Portrait #2</span>
+          <span>Slide Sketch / Final</span>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      © 2026 Clouderstudio — All Rights Reserved
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.slider-box').forEach((box) => {
+      const range = box.querySelector('input[type="range"]');
+      const beforeImg = box.querySelector('.img-before');
+      const line = box.querySelector('.slider-line');
+      const handle = box.querySelector('.slider-handle');
+
+      range.addEventListener('input', (e) => {
+        const val = e.target.value;
+        beforeImg.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+        line.style.left = `${val}%`;
+        handle.style.left = `${val}%`;
+      });
+    });
+  </script>
+</body>
+</html>
