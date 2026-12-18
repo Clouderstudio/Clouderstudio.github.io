@@ -88,6 +88,9 @@
       height: 100%;
       object-fit: cover;
       pointer-events: none;
+      -webkit-user-drag: none;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
     .img-before { clip-path: inset(0 50% 0 0); }
     .slider-line {
@@ -146,7 +149,7 @@
     <header>
       <h1>Clouderstudio</h1>
       <p>Hand painted pet portraits with genuine warmth and character. Thoughtful custom artwork made to celebrate the companions you love.</p>
-            <div class="links">
+      <div class="links">
         <a href="https://www.fiverr.com/" target="_blank" rel="noopener">Fiverr</a>
         <a href="https://www.upwork.com/" target="_blank" rel="noopener">Upwork</a>
         <a href="https://www.behance.net/" target="_blank" rel="noopener">Behance</a>
@@ -157,7 +160,6 @@
 
     <h2 class="section-title">From Rough Sketch to Final Portrait</h2>
     <div class="slider-grid">
-      <!-- Karya 2 -->
       <div class="card">
         <div class="slider-box">
           <img src="https://clouderstudio.github.io/ClouderstdSlider/final2.jpg" alt="Final Artwork">
@@ -191,6 +193,9 @@
         line.style.left = `${val}%`;
         handle.style.left = `${val}%`;
       });
+
+      box.addEventListener('contextmenu', (e) => e.preventDefault());
+      box.addEventListener('dragstart', (e) => e.preventDefault());
     });
   </script>
 </body>
