@@ -11,7 +11,7 @@
       background-color: #0e0e11;
       color: #f4f4f6;
       line-height: 1.6;
-      padding: 24px 16px 64px;
+      padding: 24px 16px 84px;
     }
     .wrapper {
       max-width: 900px;
@@ -19,7 +19,7 @@
     }
     header {
       text-align: center;
-      padding: 40px 0 36px;
+      padding: 40px 0 32px;
     }
     header h1 {
       font-size: 2.1rem;
@@ -52,13 +52,49 @@
       background: #2a2a36;
       border-color: #55556b;
     }
+
+    /* Trust Bar */
+    .cs-trust-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 18px;
+      padding: 13px 16px;
+      margin: 8px 0 32px;
+      background: #16161d;
+      border: 1px solid #252530;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      color: #d4d4e0;
+    }
+    .cs-trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+    }
+    .cs-trust-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+      display: inline-block;
+    }
+
     .section-title {
       font-size: 1.15rem;
-      margin: 36px 0 16px;
+      margin: 40px 0 16px;
       color: #e4e4ec;
       border-bottom: 1px solid #23232e;
       padding-bottom: 8px;
     }
+    .section-sub {
+      color: #a1a1b5;
+      font-size: 0.9rem;
+      margin: -6px 0 18px;
+    }
+
+    /* Original Slider Grid */
     .slider-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -136,11 +172,318 @@
       display: flex;
       justify-content: space-between;
     }
+
+    /* Interactive Background Options Slider */
+    .cs-bg-card {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .cs-mode-tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .cs-tab {
+      background: #1c1c24;
+      color: #d4d4e0;
+      border: 1px solid #2e2e3a;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cs-tab.active {
+      background: #f4f4f6;
+      color: #0e0e11;
+      border-color: #f4f4f6;
+      font-weight: 600;
+    }
+    .cs-color-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .cs-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #3f3f52;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      padding: 0;
+    }
+    .cs-swatch.active {
+      border-color: #ffffff;
+      transform: scale(1.15);
+    }
+    .cs-custom-color {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1c1c24;
+      border: 1px solid #2e2e3a;
+      padding: 4px 10px 4px 6px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      color: #e4e4ec;
+    }
+    .cs-custom-color input[type="color"] {
+      width: 20px;
+      height: 20px;
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .cs-copy-hex {
+      font-family: ui-monospace, monospace;
+      font-size: 0.78rem;
+      color: #e4e4ec;
+      background: #16161d;
+      border: 1px solid #2e2e3a;
+      border-radius: 6px;
+      padding: 5px 9px;
+      cursor: pointer;
+    }
+    .cs-compare-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #0e0e11;
+      touch-action: pan-y;
+      user-select: none;
+      cursor: ew-resize;
+    }
+    .cs-solid-layer {
+      position: absolute;
+      inset: 0;
+      transition: background-color 0.2s ease;
+    }
+    .cs-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+    .cs-overlay-clip {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 0 0 50%);
+    }
+    .cs-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.92);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .cs-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.92);
+      color: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+    .cs-label {
+      position: absolute;
+      bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: rgba(0, 0, 0, 0.65);
+      color: #ffffff;
+      pointer-events: none;
+    }
+    .cs-label-left { left: 10px; }
+    .cs-label-right { right: 10px; }
+
+    /* Pricing Cards */
+    .cs-pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 8px;
+    }
+    .cs-card {
+      position: relative;
+      background: #16161d;
+      border: 1px solid #252530;
+      border-radius: 14px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .cs-card:hover {
+      transform: translateY(-2px);
+      border-color: #45455a;
+    }
+    .cs-card.popular {
+      border-color: #f4f4f6;
+      background: #1c1c26;
+    }
+    .cs-badge {
+      position: absolute;
+      top: -10px;
+      right: 16px;
+      background: #f4f4f6;
+      color: #0e0e11;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .cs-card h4 {
+      font-size: 1.1rem;
+      color: #f4f4f6;
+      margin-bottom: 4px;
+    }
+    .cs-price {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 4px 0 14px;
+    }
+    .cs-features {
+      list-style: none;
+      margin-bottom: 20px;
+      font-size: 0.87rem;
+      color: #c8c8d8;
+      line-height: 1.8;
+      flex-grow: 1;
+    }
+    .cs-features li::before {
+      content: "✓ ";
+      color: #34d399;
+      font-weight: 700;
+    }
+    .cs-btn {
+      display: block;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      background: #242430;
+      color: #f4f4f6;
+      border: 1px solid #343446;
+      transition: background 0.2s ease;
+    }
+    .cs-btn:hover { background: #323244; }
+    .cs-card.popular .cs-btn {
+      background: #f4f4f6;
+      color: #0e0e11;
+      border-color: #f4f4f6;
+    }
+    .cs-card.popular .cs-btn:hover { background: #dedee8; }
+
+    /* How to Order */
+    .cs-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .cs-step {
+      background: #16161d;
+      border: 1px solid #252530;
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .cs-step-num {
+      display: inline-block;
+      width: 26px;
+      height: 26px;
+      line-height: 26px;
+      text-align: center;
+      border-radius: 50%;
+      background: #f4f4f6;
+      color: #0e0e11;
+      font-weight: 700;
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+    }
+    .cs-step h5 {
+      font-size: 0.96rem;
+      color: #f4f4f6;
+      margin-bottom: 4px;
+    }
+    .cs-step p {
+      font-size: 0.85rem;
+      color: #a1a1b5;
+      line-height: 1.5;
+    }
+
     footer {
       text-align: center;
       margin-top: 48px;
       color: #6f6f80;
       font-size: 0.82rem;
+    }
+
+    /* Sticky Bottom Bar (Mobile Only) */
+    .cs-sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 999;
+      background: rgba(14, 14, 17, 0.95);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid #252530;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .cs-sticky-text {
+      font-size: 0.82rem;
+      color: #b4b4c4;
+      line-height: 1.25;
+    }
+    .cs-sticky-text strong { color: #f4f4f6; display: block; }
+    .cs-sticky-btn {
+      background: #f4f4f6;
+      color: #0e0e11;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 9px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    @media (min-width: 769px) {
+      .cs-sticky-bar { display: none; }
+      body { padding-bottom: 56px; }
     }
   </style>
 </head>
@@ -149,7 +492,7 @@
     <header>
       <h1>Clouderstudio</h1>
       <p>Hand painted pet portraits with genuine warmth and character. Thoughtful custom artwork made to celebrate the companions you love.</p>
-            <div class="links">
+      <div class="links">
         <a href="https://www.fiverr.com/s/ZodZD88" target="_blank" rel="noopener">Fiverr</a>
         <a href="https://www.upwork.com/freelancers/~01c304670a9bd0a55c?mp_source=share" target="_blank" rel="noopener">Upwork</a>
         <a href="https://www.behance.net/rzkaii" target="_blank" rel="noopener">Behance</a>
@@ -158,6 +501,15 @@
       </div>
     </header>
 
+    <!-- Trust Bar -->
+    <div class="cs-trust-bar">
+      <span class="cs-trust-item"><span class="cs-trust-dot"></span> 100% Hand Painted</span>
+      <span class="cs-trust-item"><span class="cs-trust-dot"></span> Zero AI Generation</span>
+      <span class="cs-trust-item"><span class="cs-trust-dot"></span> High Res 300 DPI</span>
+      <span class="cs-trust-item"><span class="cs-trust-dot"></span> Worldwide Commissions</span>
+    </div>
+
+    <!-- Original Sketch to Final Slider -->
     <h2 class="section-title">From Rough Sketch to Final Portrait</h2>
     <div class="slider-grid">
       <div class="card">
@@ -175,11 +527,128 @@
       </div>
     </div>
 
+    <!-- Interactive Background Options Slider -->
+    <h2 class="section-title" id="background-options">Preview Background Options</h2>
+    <p class="section-sub">Slide to compare default background with a solid color or custom photo background. Tap the HEX code to copy it for your order.</p>
+
+    <div class="cs-mode-tabs">
+      <button class="cs-tab active" data-mode="solid">Default vs Solid Color</button>
+      <button class="cs-tab" data-mode="photo">Default vs Photo Background</button>
+    </div>
+
+    <div class="cs-color-bar" id="csColorBar">
+      <button class="cs-swatch active" style="background:#f3e8d8" data-color="#f3e8d8" title="Warm Cream"></button>
+      <button class="cs-swatch" style="background:#d9e4dd" data-color="#d9e4dd" title="Sage Green"></button>
+      <button class="cs-swatch" style="background:#d6e2f0" data-color="#d6e2f0" title="Soft Blue"></button>
+      <button class="cs-swatch" style="background:#f2d7d9" data-color="#f2d7d9" title="Dusty Rose"></button>
+      <button class="cs-swatch" style="background:#2d3138" data-color="#2d3138" title="Charcoal"></button>
+      <label class="cs-custom-color" title="Pick custom color">
+        <input type="color" id="csCustomColor" value="#f3e8d8">
+        <span>Custom</span>
+      </label>
+      <button type="button" class="cs-copy-hex" id="csCopyHex" title="Click to copy HEX code">#F3E8D8</button>
+    </div>
+
+    <div class="card cs-bg-card">
+      <div class="cs-compare-wrap" id="csCompareWrap">
+        <!-- Ganti path gambar sesuai file kamu di repo ClouderstdSlider / GitHub Pages -->
+        <img src="https://clouderstudio.github.io/ClouderstdSlider/final2.jpg" alt="Default background portrait" class="cs-img" draggable="false">
+        <div class="cs-overlay-clip" id="csOverlayClip">
+          <div class="cs-solid-layer" id="csSolidLayer" style="background-color:#f3e8d8;">
+            <img src="img/portrait-cutout.png" alt="Solid color background portrait" class="cs-img" draggable="false">
+          </div>
+          <img src="img/portrait-photo-bg.jpg" alt="Photo background portrait" class="cs-img" id="csPhotoImg" style="display:none;" draggable="false">
+        </div>
+        <span class="cs-label cs-label-left">Default</span>
+        <span class="cs-label cs-label-right" id="csLabelRight">Solid Color</span>
+        <div class="cs-divider" id="csDivider">
+          <div class="cs-handle">↔</div>
+        </div>
+      </div>
+      <div class="card-caption">
+        <span>Background Preview</span>
+        <span>Drag to compare</span>
+      </div>
+    </div>
+
+    <!-- Pricing Cards -->
+    <h2 class="section-title" id="pricing">Simple Commission Pricing</h2>
+    <p class="section-sub">Choose the framing that fits your pet photo</p>
+
+    <div class="cs-pricing-grid">
+      <div class="cs-card">
+        <h4>Headshot</h4>
+        <div class="cs-price">$15</div>
+        <ul class="cs-features">
+          <li>Head to neck portrait</li>
+          <li>Soft default or solid color background</li>
+          <li>Print ready 300 DPI PNG &amp; JPG</li>
+          <li>Hand refined fur texture</li>
+        </ul>
+        <a href="https://www.fiverr.com/s/ZodZD88" target="_blank" rel="noopener" class="cs-btn">Order Headshot</a>
+      </div>
+
+      <div class="cs-card popular">
+        <span class="cs-badge">Most Popular</span>
+        <h4>Half Body</h4>
+        <div class="cs-price">$25 – $35</div>
+        <ul class="cs-features">
+          <li>Head to chest portrait</li>
+          <li>Custom solid color or simple photo background</li>
+          <li>Print ready 300 DPI PNG &amp; JPG</li>
+          <li>Extra fine fur &amp; eye detail</li>
+        </ul>
+        <a href="https://www.fiverr.com/s/ZodZD88" target="_blank" rel="noopener" class="cs-btn">Order Half Body</a>
+      </div>
+
+      <div class="cs-card">
+        <h4>Full Body</h4>
+        <div class="cs-price">$40 – $50</div>
+        <ul class="cs-features">
+          <li>Complete full body composition</li>
+          <li>Custom requested background included</li>
+          <li>Print ready 300 DPI PNG &amp; JPG</li>
+          <li>Ideal for framing and gifts</li>
+        </ul>
+        <a href="https://www.upwork.com/freelancers/~01c304670a9bd0a55c?mp_source=share" target="_blank" rel="noopener" class="cs-btn">Order Full Body</a>
+      </div>
+    </div>
+
+    <!-- How to Order -->
+    <h2 class="section-title">How to Order</h2>
+    <div class="cs-steps">
+      <div class="cs-step">
+        <span class="cs-step-num">1</span>
+        <h5>Pick Package &amp; Color</h5>
+        <p>Select your framing and copy your favorite background HEX code from the preview slider above.</p>
+      </div>
+      <div class="cs-step">
+        <span class="cs-step-num">2</span>
+        <h5>Send Your Pet Photo</h5>
+        <p>Share a clear, well lit photo of your dog, cat, or pet along with your preferred color code.</p>
+      </div>
+      <div class="cs-step">
+        <span class="cs-step-num">3</span>
+        <h5>Receive High Res Art</h5>
+        <p>Review the finished hand painted portrait and download your 300 DPI print ready files.</p>
+      </div>
+    </div>
+
     <footer>
       © 2026 Clouderstudio. All rights reserved.
     </footer>
   </div>
 
+  <!-- Sticky Bottom Bar (Mobile Only) -->
+  <div class="cs-sticky-bar">
+    <div class="cs-sticky-text">
+      <strong>Custom Pet Portraits</strong>
+      From $15 • Hand Painted
+    </div>
+    <a href="#pricing" class="cs-sticky-btn">Order Now</a>
+  </div>
+
+  <!-- Original Slider Script -->
   <script>
     document.querySelectorAll('.slider-box').forEach((box) => {
       const range = box.querySelector('input[type="range"]');
@@ -198,7 +667,97 @@
       box.addEventListener('dragstart', (e) => e.preventDefault());
     });
   </script>
+
+  <!-- Background Options Slider Script -->
+  <script>
+    (() => {
+      const wrap = document.getElementById('csCompareWrap');
+      const clip = document.getElementById('csOverlayClip');
+      const divider = document.getElementById('csDivider');
+      const solidLayer = document.getElementById('csSolidLayer');
+      const photoImg = document.getElementById('csPhotoImg');
+      const colorBar = document.getElementById('csColorBar');
+      const swatches = document.querySelectorAll('.cs-swatch');
+      const customPicker = document.getElementById('csCustomColor');
+      const copyBtn = document.getElementById('csCopyHex');
+      const labelRight = document.getElementById('csLabelRight');
+      const tabs = document.querySelectorAll('.cs-tab');
+
+      let dragging = false;
+      let currentHex = '#F3E8D8';
+
+      function setPos(clientX) {
+        const rect = wrap.getBoundingClientRect();
+        let pct = ((clientX - rect.left) / rect.width) * 100;
+        pct = Math.max(0, Math.min(100, pct));
+        clip.style.clipPath = `inset(0 0 0 ${pct}%)`;
+        divider.style.left = `${pct}%`;
+      }
+
+      function applyColor(hex) {
+        currentHex = hex.toUpperCase();
+        solidLayer.style.backgroundColor = currentHex;
+        customPicker.value = currentHex;
+        copyBtn.textContent = currentHex;
+      }
+
+      wrap.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        wrap.setPointerCapture(e.pointerId);
+        setPos(e.clientX);
+      });
+      wrap.addEventListener('pointermove', (e) => {
+        if (dragging) setPos(e.clientX);
+      });
+      wrap.addEventListener('pointerup', () => dragging = false);
+      wrap.addEventListener('pointercancel', () => dragging = false);
+
+      swatches.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          swatches.forEach((s) => s.classList.remove('active'));
+          btn.classList.add('active');
+          applyColor(btn.dataset.color);
+        });
+      });
+
+      customPicker.addEventListener('input', (e) => {
+        swatches.forEach((s) => s.classList.remove('active'));
+        applyColor(e.target.value);
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(currentHex);
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => { copyBtn.textContent = currentHex; }, 1200);
+        } catch {
+          copyBtn.textContent = currentHex;
+        }
+      });
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          if (tab.dataset.mode === 'solid') {
+            solidLayer.style.display = 'block';
+            photoImg.style.display = 'none';
+            colorBar.style.display = 'flex';
+            labelRight.textContent = 'Solid Color';
+          } else {
+            solidLayer.style.display = 'none';
+            photoImg.style.display = 'block';
+            colorBar.style.display = 'none';
+            labelRight.textContent = 'Photo Background';
+          }
+        });
+      });
+
+      wrap.addEventListener('contextmenu', (e) => e.preventDefault());
+    })();
+  </script>
+
   <script data-goatcounter="https://clouderstudio.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+          async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
