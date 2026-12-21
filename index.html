@@ -581,6 +581,67 @@
       .cs-sticky-bar { display: none; }
       body { padding-bottom: 56px; }
     }
+    /* Social Proof Badge */
+.cs-slot-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto 18px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(46, 204, 113, 0.12);
+  border: 1px solid rgba(46, 204, 113, 0.35);
+  color: #8ef0b5;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.cs-slot-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2ecc71;
+  box-shadow: 0 0 8px #2ecc71;
+}
+
+/* Back to Top Button */
+.cs-back-top {
+  position: fixed;
+  right: 16px;
+  bottom: 84px; /* Aman di atas sticky bar mobile */
+  z-index: 90;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(20, 20, 25, 0.9);
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+.cs-back-top.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.cs-back-top:hover {
+  background: #ffffff;
+  color: #111111;
+}
+@media (min-width: 769px) {
+  .cs-back-top {
+    bottom: 24px;
+    right: 24px;
+  }
+}
   </style>
 </head>
 <body>
@@ -673,6 +734,12 @@
 
     <!-- Pricing Cards -->
     <h2 class="section-title" id="pricing">Simple Commission Pricing</h2>
+    <div style="text-align:center;">
+  <div class="cs-slot-badge">
+    <span class="cs-slot-dot"></span>
+    Currently accepting 3 commissions this week
+  </div>
+</div>
     <p class="section-sub">Tap a package to select it, then choose Fiverr or Upwork to order</p>
 
     <div class="cs-pricing-grid" id="csPricingGrid">
@@ -907,5 +974,19 @@
 
   <script data-goatcounter="https://clouderstudio.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
+<button class="cs-back-top" id="csBackTop" aria-label="Back to top" title="Back to top">↑</button>
+<script>
+const csBackTop = document.getElementById('csBackTop');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 350) {
+    csBackTop.classList.add('show');
+  } else {
+    csBackTop.classList.remove('show');
+  }
+});
+csBackTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
 </body>
 </html>
