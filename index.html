@@ -263,10 +263,49 @@
       user-select: none;
       cursor: ew-resize;
     }
+        /* 3-Layer Stack: 1=Default BG, 2=Clipped Replacement BG, 3=Fixed Cutout Object */
+    .cs-bg-default {
+      z-index: 1;
+    }
+    .cs-overlay-clip {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      clip-path: inset(0 0 0 50%);
+    }
     .cs-solid-layer {
       position: absolute;
       inset: 0;
       transition: background-color 0.2s ease;
+    }
+    .cs-photo-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .cs-obj-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+    .cs-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      z-index: 4;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.92);
+      transform: translateX(-50%);
+      pointer-events: none;
     }
     .cs-img {
       position: absolute;
@@ -277,21 +316,6 @@
       pointer-events: none;
       -webkit-user-drag: none;
     }
-    .cs-overlay-clip {
-      position: absolute;
-      inset: 0;
-      clip-path: inset(0 0 0 50%);
-    }
-    .cs-divider {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 2px;
-      background: rgba(255, 255, 255, 0.92);
-      transform: translateX(-50%);
-      pointer-events: none;
-    }
     .cs-handle {
       position: absolute;
       top: 50%;
@@ -300,7 +324,7 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background: rgba(255,255,255,0.92);
+      background: rgba(255, 255, 255, 0.92);
       color: #111;
       display: flex;
       align-items: center;
@@ -312,6 +336,7 @@
     .cs-label {
       position: absolute;
       bottom: 10px;
+      z-index: 5;
       padding: 4px 10px;
       border-radius: 6px;
       font-size: 0.74rem;
@@ -621,15 +646,19 @@
     </div>
 
     <div class="card cs-bg-card">
-      <div class="cs-compare-wrap" id="csCompareWrap">
-        <!-- Ganti path gambar sesuai file kamu di repo ClouderstdSlider / GitHub Pages -->
-        <img src="https://clouderstudio.github.io/ClouderstdSlider/final2.jpg" alt="Default background portrait" class="cs-img" draggable="false">
+            <div class="cs-compare-wrap" id="csCompareWrap">
+        <!-- LAPIS 1 (BELAKANG): Background Default -->
+        <img src="https://clouderstudio.github.io/ClouderstdSlider/defaultbg.jpg" alt="Default background" class="cs-img cs-bg-default" draggable="false">
+
+        <!-- LAPIS 2 (TENGAH): Background pengganti yang ikut terpotong slider -->
         <div class="cs-overlay-clip" id="csOverlayClip">
-          <div class="cs-solid-layer" id="csSolidLayer" style="background-color:#f3e8d8;">
-            <img src="img/portrait-cutout.png" alt="Solid color background portrait" class="cs-img" draggable="false">
-          </div>
-          <img src="img/portrait-photo-bg.jpg" alt="Photo background portrait" class="cs-img" id="csPhotoImg" style="display:none;" draggable="false">
+          <div class="cs-solid-layer" id="csSolidLayer" style="background-color:#f3e8d8;"></div>
+          <img src="https://clouderstudio.github.io/ClouderstdSlider/fromphotobg.jpg" alt="Photo background" class="cs-photo-bg" id="csPhotoImg" style="display:none;" draggable="false">
         </div>
+
+        <!-- LAPIS 3 (DEPAN): Objek kucing WebP transparan -->
+        <img src="https://clouderstudio.github.io/ClouderstdSlider/object2.webp" alt="Pet portrait object" class="cs-obj-front" draggable="false">
+
         <span class="cs-label cs-label-left">Default</span>
         <span class="cs-label cs-label-right" id="csLabelRight">Solid Color</span>
         <div class="cs-divider" id="csDivider">
