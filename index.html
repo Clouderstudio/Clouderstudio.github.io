@@ -30,9 +30,19 @@ nav a.on{color:#fff}
 #hero-art{position:relative;height:55vh;margin:0 auto 1.2rem;object-fit:contain}
 #home p{position:relative;font-size:1.15rem;max-width:34rem}
 .about{display:grid;grid-template-columns:1fr minmax(0,1.1fr) 1fr;gap:2.5rem;align-items:center}
+.cmp{position:relative;aspect-ratio:4/5;overflow:hidden;touch-action:none;cursor:ew-resize;background:#322956;user-select:none;-webkit-user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 #reveal{position:relative;aspect-ratio:4/5;border-radius:50% 50% 1.2rem 1.2rem;overflow:hidden;touch-action:none;cursor:crosshair;background:#322956;--x:50%;--y:40%;--r:0px}
 #reveal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 #reveal .top{clip-path:circle(var(--r) at var(--x) var(--y))}
+#process{text-align:center}
+.process-box{width:min(100%,30rem);margin:0 auto}
+#stack{border-radius:1.2rem}
+.line{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 8px #0008}
+.line button{position:absolute;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;border:3px solid #fff;background:var(--gold);color:var(--ink);font-weight:600;cursor:ew-resize}
+.tag{position:absolute;bottom:.7rem;transform:translateX(-50%);background:#1c1630dd;color:#fff;font-size:.8rem;font-weight:600;padding:.1rem .6rem;border-radius:99px;pointer-events:none}
+#stageRange{width:100%;height:44px;accent-color:var(--gold)}
+#media>.cmp{width:min(100%,64vh);margin:0 auto .7rem;aspect-ratio:1;border-radius:8px}
 .hint{text-align:center;font-size:.85rem;opacity:.75;margin-top:.5rem}
 #portfolio{color:var(--ink);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' fill='none' stroke='%231c1630' stroke-opacity='.09'%3E%3Cpath d='M40 150c0-60 70-110 130-80s110 50 80 110-90 30-140 50-70-20-70-80zM75 150c0-40 45-70 85-52s75 35 55 72-60 18-92 32-48-10-48-52zM110 150c0-18 22-35 45-26s38 18 28 36-30 9-47 17-26-5-26-27zM0 20q75 50 150 0t150 0M0 285q75 40 150 0t150 0'/%3E%3C/svg%3E")}
 .folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2rem;margin:4.5rem 0 3rem}
@@ -48,10 +58,11 @@ nav a.on{color:#fff}
 #filters .on{background:var(--ink);color:#fff;border-color:var(--ink)}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem}
 #grid button{border:0;background:#fff;padding:.5rem;border-radius:8px;cursor:pointer;font:600 .9rem Figtree,sans-serif;color:var(--ink);text-align:left}
+#media>.btn{width:auto}
 #grid img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:.4rem}
 dialog{margin:auto;border:0;border-radius:14px;padding:1rem;width:min(92vw,760px);background:#fff;color:var(--ink)}
 dialog::backdrop{background:#000c}
-#media>*{width:100%;max-height:68vh;object-fit:contain;margin-bottom:.7rem}
+#media>*{width:100%;max-height:64vh;object-fit:contain;margin-bottom:.7rem}
 .tool{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem}
 #stage{min-height:420px;display:grid;place-items:center;border-radius:18px;border:1px solid #fff3;background:#f6a92b;padding:1.5rem}
 #stage img{max-height:380px}
@@ -65,7 +76,6 @@ input[type=color]{width:52px;height:44px;border:0;background:none;cursor:pointer
 .links a:hover{background:var(--gold);color:var(--ink)}
 textarea{width:100%;max-width:36rem;display:block;border-radius:12px;border:0;padding:1rem;font:inherit}
 .solo nav,.solo section:not(#colors){display:none}
-#back{display:none}.solo #back{display:inline-block;margin-bottom:1rem}
 @media(max-width:800px){.about,.tool{grid-template-columns:1fr}#reveal{order:-1}#stage{min-height:300px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -89,14 +99,23 @@ textarea{width:100%;max-width:36rem;display:block;border-radius:12px;border:0;pa
  </div>
  <div>
   <div id="reveal">
-   <img data-src="assets/foto-utama.png" alt="Original pet photo">
-   <img class="top" data-src="assets/maskot-reveal.png" alt="Painted version">
+   <img data-src="assets/foto-utama.png" data-kind="photo" alt="Original pet photo">
+   <img class="top" data-src="assets/maskot-reveal.png" data-kind="final" alt="Painted version">
   </div>
   <p class="hint">Move your cursor or drag your finger to reveal the painting.</p>
  </div>
  <div>
   <p>I paint semi-realistic portraits of cats, dogs and other companions by hand, working from your photos in Procraft, Procreate and Affinity Designer 2.</p>
   <p style="margin-top:1rem">The same studio draws apparel graphics and seamless patterns for print-on-demand, plus looping 4K motion pieces.</p>
+ </div>
+</section>
+
+<section id="process">
+ <h2>From photo to painting</h2>
+ <div class="process-box">
+  <div id="stack" class="cmp"></div>
+  <input type="range" id="stageRange" min="0" max="200" value="100" aria-label="Move from photo to sketch to final painting">
+  <p class="hint">Drag the lines, or use the slider, to go from photo to sketch to final.</p>
  </div>
 </section>
 
@@ -108,7 +127,6 @@ textarea{width:100%;max-width:36rem;display:block;border-radius:12px;border:0;pa
 </section>
 
 <section id="colors">
- <button class="btn" id="back">See the full studio site</button>
  <h2>Background color preview</h2>
  <div class="tool">
   <div id="stage"><img data-src="assets/preview-art.png" alt="Sample artwork on the chosen color"></div>
@@ -130,7 +148,7 @@ textarea{width:100%;max-width:36rem;display:block;border-radius:12px;border:0;pa
   <a data-link="behance">Behance<small>Project case studies</small></a>
   <a data-link="instagram">Instagram<small>@Clouderstudio</small></a>
   <a data-link="threads">Threads<small>@Clouderstudio</small></a>
-  <a data-link="upwork">Upwork<small>Freelance profile</small></a>
+  <a data-link="upwork">Upwork<small>Hire me on Upwork</small></a>
  </div>
  <label for="msg">Quick message</label>
  <textarea id="msg" rows="4" placeholder="Tell me about your pet and the style you have in mind."></textarea>
@@ -150,15 +168,16 @@ const LINKS = {
  behance: 'https://www.behance.net/clouderstudios',        // ganti: URL profilmu
  instagram: 'https://www.instagram.com/wennlq2',
  threads: 'https://www.threads.com/@wennlq2',
- upwork: 'https://www.upwork.com/freelancers/~01c304670a9bd0a55c?mp_source=share'
+ upwork: 'https://www.upwork.com/freelancers/~01c304670a9bd0a55c?mp_source=share'           // ganti: URL profil Upwork kamu
 };
 // Samakan dengan warna di halaman lamamu
 const COLORS = ['#FFFFFF','#111111','#F6A92B','#E8736B','#F4C2C2','#9CAF88','#2F5D50','#8EC5E8','#2B4C7E','#B9AEE6','#5A4698','#D9C7A7'];
 const CATS = {pet:'Pet Portraits', pattern:'Patterns & Apparel', motion:'4K Motion'};
-// {kategori, judul, gambar, video (opsional)}
+// {kategori, judul, gambar, video (opsional), before (foto asli, khusus pet)}
 const WORKS = [];
 for (const c in CATS) for (let i = 1; i <= 3; i++)
- WORKS.push({c, t: `${CATS[c]} ${i}`, img: `assets/${c}-${i}.jpg`, video: ''});
+ WORKS.push({c, t: `${CATS[c]} ${i}`, img: `assets/${c}-${i}.jpg`, video: '',
+  before: c === 'pet' ? `assets/pet-${i}-before.jpg` : ''});
 // ===========================
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -168,14 +187,67 @@ const el = (tag, props) => Object.assign(document.createElement(tag), props);
 function load(img, src = img.dataset.src) {
  img.onerror = () => {
   img.onerror = null;
-  const top = img.classList.contains('top');
+  const k = img.dataset.kind;
+  const [bg, fg] = k === 'sketch' ? ['#eceee8', '#1c1630'] : k === 'final' ? ['#f6a92b', '#1c1630'] : ['#4a3d7a', '#b9aee6'];
+  const shape = k === 'sketch' ? `fill="none" stroke="${fg}" stroke-width="5" stroke-dasharray="14 8"` : `fill="${fg}"`;
   img.src = 'data:image/svg+xml,' + encodeURIComponent(
-   `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="${top?'#f6a92b':'#4a3d7a'}"/><path d="M110 230V110l60 55h60l60-55v120c0 120-180 120-180 0z" fill="${top?'#1c1630':'#b9aee6'}"/><text x="200" y="430" text-anchor="middle" font-family="sans-serif" font-size="20" fill="${top?'#1c1630':'#fff'}">${src.split('/').pop()}</text></svg>`);
+   `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="${bg}"/><path d="M110 230V110l60 55h60l60-55v120c0 120-180 120-180 0z" ${shape}/><text x="200" y="430" text-anchor="middle" font-family="sans-serif" font-size="20" fill="${k === 'sketch' || k === 'final' ? '#1c1630' : '#fff'}">${src.split('/').pop()}</text></svg>`);
  };
  img.src = src;
 }
 $$('img[data-src]').forEach(i => load(i));
 $$('[data-link]').forEach(a => Object.assign(a, {href: LINKS[a.dataset.link], target: '_blank', rel: 'noopener'}));
+
+// Slider perbandingan: layers = [[src, label, kind], ...] dari kiri ke kanan
+function slider(box, layers, cuts) {
+ // lapisan paling kiri ditaruh paling atas
+ const imgs = layers.map(([src, label, kind]) => {
+  const img = el('img', {alt: label, draggable: false});
+  img.dataset.kind = kind; load(img, src); return img;
+ });
+ box.replaceChildren(...[...imgs].reverse());
+ const tags = layers.map(l => el('span', {className: 'tag', textContent: l[1]}));
+ const lines = cuts.map((_, i) => {
+  const line = el('div', {className: 'line'}), knob = el('button', {type: 'button', textContent: '↔'});
+  knob.style.top = cuts.length > 1 ? 38 + i * 22 + '%' : '50%';
+  knob.setAttribute('role', 'slider');
+  knob.setAttribute('aria-label', `Divider between ${layers[i][1]} and ${layers[i + 1][1]}`);
+  knob.onkeydown = e => {
+   const d = {ArrowLeft: -4, ArrowRight: 4}[e.key];
+   if (d) { e.preventDefault(); move(i, cuts[i] + d); }
+  };
+  line.append(knob); return line;
+ });
+ box.append(...lines, ...tags);
+ function draw() {
+  const edges = [0, ...cuts, 100];
+  cuts.forEach((c, i) => {
+   imgs[i].style.clipPath = `inset(0 ${100 - c}% 0 0)`;
+   lines[i].style.left = c + '%';
+   lines[i].firstChild.setAttribute('aria-valuenow', Math.round(c));
+  });
+  tags.forEach((t, i) => {
+   t.style.left = (edges[i] + edges[i + 1]) / 2 + '%';
+   t.hidden = edges[i + 1] - edges[i] < 18;
+  });
+ }
+ function move(i, v) {
+  cuts[i] = Math.min(cuts[i + 1] ?? 100, Math.max(cuts[i - 1] ?? 0, v));
+  draw();
+ }
+ const pos = e => { const r = box.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+ let grab = -1;
+ box.onpointerdown = e => {
+  const x = pos(e), dist = cuts.map(c => Math.abs(c - x));
+  grab = dist.indexOf(Math.min(...dist));
+  if (cuts.length > 1 && cuts[0] === cuts[1]) grab = x < cuts[0] ? 0 : 1;
+  box.setPointerCapture(e.pointerId); move(grab, x);
+ };
+ box.onpointermove = e => { if (grab >= 0) move(grab, pos(e)); };
+ box.onpointerup = box.onpointercancel = () => grab = -1;
+ draw();
+ return next => { cuts.splice(0, cuts.length, ...next); draw(); };
+}
 
 // Folder, filter, grid, modal
 function show(cat) {
@@ -184,8 +256,18 @@ function show(cat) {
   const b = el('button', {type: 'button'}), img = el('img', {alt: w.t, loading: 'lazy'});
   load(img, w.img); b.append(img, w.t);
   b.onclick = () => {
-   const m = w.video ? el('video', {src: w.video, controls: true, loop: true, autoplay: true, muted: true, playsInline: true}) : el('img', {src: img.src, alt: w.t});
-   $('#media').replaceChildren(m); $('#mtitle').textContent = w.t; $('#modal').showModal();
+   const final = () => w.video ? el('video', {src: w.video, controls: true, loop: true, autoplay: true, muted: true, playsInline: true}) : el('img', {src: img.src, alt: w.t});
+   const view = compare => {
+    if (!w.before) return $('#media').replaceChildren(final());
+    let main;
+    if (compare) {
+     main = el('div', {className: 'cmp'});
+     slider(main, [[w.before, 'Before', 'photo'], [w.img, 'After', 'final']], [50]);
+    } else main = final();
+    const toggle = el('button', {type: 'button', className: 'btn', textContent: compare ? 'Show final only' : 'Compare before and after', onclick: () => view(!compare)});
+    $('#media').replaceChildren(main, toggle);
+   };
+   view(true); $('#mtitle').textContent = w.t; $('#modal').showModal();
   };
   return b;
  }));
@@ -201,7 +283,19 @@ for (const [c, name] of Object.entries({all: 'All work', ...CATS})) {
 }
 show('all');
 
-// Spotlight reveal (mouse, sentuh, pena)
+// Slider 3 layer di #process: Photo -> Sketch -> Final
+const setCuts = slider($('#stack'), [
+ ['assets/foto-utama.png', 'Photo', 'photo'],
+ ['assets/sketsa.png', 'Sketch', 'sketch'],
+ ['assets/maskot-reveal.png', 'Final', 'final']
+], [33, 66]);
+// Range: 0 = foto penuh, 100 = tiga layer, 200 = lukisan penuh
+$('#stageRange').oninput = e => {
+ const v = +e.target.value, t = v <= 100 ? v / 100 : (v - 100) / 100;
+ setCuts(v <= 100 ? [100 - 67 * t, 100 - 34 * t] : [33 * (1 - t), 66 * (1 - t)]);
+};
+
+// Spotlight reveal di About (mouse, sentuh, pena)
 const box = $('#reveal');
 function spot(e) {
  const r = box.getBoundingClientRect();
@@ -209,8 +303,7 @@ function spot(e) {
  box.style.setProperty('--y', e.clientY - r.top + 'px');
  box.style.setProperty('--r', Math.max(60, r.width * .24) + 'px');
 }
-box.onpointermove = spot;
-box.onpointerdown = spot;
+box.onpointermove = box.onpointerdown = spot;
 box.onpointerleave = box.onpointercancel = () => box.style.setProperty('--r', '0px');
 
 // Color preview
@@ -250,7 +343,7 @@ function spy() {
  let id = 'home';
  $$('section').forEach(s => { if (s.offsetParent !== null && s.getBoundingClientRect().top < innerHeight * .45) id = s.id; });
  if (innerHeight + scrollY >= document.body.scrollHeight - 4) id = 'contact';
- const a = $(`nav a[href="#${id}"]`);
+ const a = $(`nav a[href="#${id === 'process' ? 'about' : id}"]`);
  $$('nav a').forEach(x => x.classList.toggle('on', x === a));
  Object.assign($('#pill').style, {left: a.offsetLeft + 'px', width: a.offsetWidth + 'px'});
 }
@@ -266,7 +359,6 @@ if (old || location.hash === '#colors') {
  document.documentElement.classList.add('solo'); // tampilan khusus klien: hanya color tool
  scrollTo(0, 0);
 }
-$('#back').onclick = () => { document.documentElement.classList.remove('solo'); location.hash = 'home'; $('#home').scrollIntoView(); spy(); };
 spy();
 </script>
 </body>
