@@ -99,8 +99,8 @@ textarea{width:100%;max-width:36rem;display:block;border-radius:12px;border:0;pa
  </div>
  <div>
   <div id="reveal">
-   <img data-src="assets/foto-utama.png" data-kind="photo" alt="Original pet photo">
-   <img class="top" data-src="assets/maskot-reveal.png" data-kind="final" alt="Painted version">
+   <img data-src="assets/photo.jpg" data-kind="photo" alt="Original pet photo">
+   <img class="top" data-src="assets/final.webp" data-kind="final" alt="Painted version">
   </div>
   <p class="hint">Move your cursor or drag your finger to reveal the painting.</p>
  </div>
@@ -286,9 +286,9 @@ show('all');
 
 // Slider 3 layer di #process: Photo -> Sketch -> Final
 const setCuts = slider($('#stack'), [
- ['assets/foto-utama.png', 'Photo', 'photo'],
- ['assets/sketsa.png', 'Sketch', 'sketch'],
- ['assets/maskot-reveal.png', 'Final', 'final']
+ ['assets/photo.jpg', 'Photo', 'photo'],
+ ['assets/sketch.png', 'Sketch', 'sketch'],
+ ['assets/final.webp', 'Final', 'final']
 ], [33, 66]);
 // Range: 0 = foto penuh, 100 = tiga layer, 200 = lukisan penuh
 $('#stageRange').oninput = e => {
