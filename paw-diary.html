@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cats I’ve Met | Clouderstudio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Caveat:wght@600&family=Figtree:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 1rem/1.6 Figtree,system-ui,sans-serif;background:radial-gradient(circle at 50% 0,#453478,#1c1630 55%) fixed #1c1630;color:#f3ead8;min-height:100vh;padding:1.2rem}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+header,main,nav{position:relative;max-width:1100px;margin:0 auto;text-align:center}
+h1{font:800 clamp(2.6rem,10vw,5.5rem)/1 'Bricolage Grotesque',sans-serif;margin:2rem 0 .5rem}
+header p{color:#f6a92b;font-weight:600}
+button,.back{font:600 .95rem Figtree,sans-serif;cursor:pointer;border:2px solid #f6a92b;border-radius:99px;background:none;color:inherit;padding:.45rem 1rem;text-decoration:none}
+.back{display:inline-block}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:1.8rem auto}
+nav .on{background:#f6a92b;color:#1c1630}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:2.2rem;padding:1rem 0 4rem}
+.card{perspective:1200px;width:100%;max-width:340px;margin:0 auto;opacity:0;translate:0 40px;transition:opacity .7s,translate .7s,transform .2s;rotate:-1.5deg}
+.card:nth-child(even){rotate:1.5deg}
+.card.seen{opacity:1;translate:0 0}
+.inner{display:grid;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.3,.5,1);cursor:pointer}
+.flip .inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#f3ead8;color:#1c1630;padding:.8rem .8rem 1rem;border-radius:8px;box-shadow:0 18px 40px #0007}
+.back-face{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1.4rem}
+.photo{position:relative;aspect-ratio:1;background:#382d63;overflow:hidden;touch-action:pan-y}
+.photo img{width:100%;height:100%;object-fit:cover;animation:show .6s}
+@keyframes show{from{opacity:0;transform:scale(1.12)}}
+.photo button{position:absolute;top:50%;translate:0 -50%;background:#1c1630cc;color:#fff;border:0;width:38px;height:38px;padding:0}
+.prev{left:.4rem}.next{right:.4rem}
+.count{position:absolute;bottom:.4rem;right:.5rem;background:#1c1630cc;color:#fff;font-size:.75rem;padding:0 .5rem;border-radius:99px}
+h2{font:600 2.1rem/1.2 Caveat,cursive;margin-top:.5rem}
+.badge{font-size:.8rem;font-weight:600;background:#1c1630;color:#f6a92b;padding:.15rem .8rem;border-radius:99px}
+.face button:not(.photo button){color:#1c1630}
+.spark{position:fixed;pointer-events:none;font-size:1.3rem;animation:rise 1.2s ease-out forwards;z-index:5}
+@keyframes rise{to{transform:translate(var(--dx),-120px) scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="dust" aria-hidden="true"></canvas>
+<header>
+ <a class="back" href="index.html">Back to Portfolio</a>
+ <h1>Cats I’ve Met</h1>
+ <p>Paw Diary, 2020 to 2026</p>
+</header>
+<nav id="years" aria-label="Filter by year"></nav>
+<main id="list"></main>
+
+<script>
+// ===== DATA KUCING: tambah sendiri di sini =====
+// photos: boleh 1 atau banyak. chain: id kucing lanjutan cerita.
+const CATS = [
+ {id:'koren', name:'Koren', year:2024, status:'Remembered', chain:'fiica',
+  photos:['assets/cats/koren-3.webp','assets/cats/koren-4.webp','assets/cats/koren-6.webp','assets/cats/koren-7.webp','assets/cats/koren-8.webp','assets/cats/koren-5.webp','assets/cats/koren-9.webp','assets/cats/koren-1.webp','assets/cats/koren-2.webp'],
+  story:'The first one I met. Shy at first, then a regular visitor. Once he came in hurt near his eye, and later rested calmly for my camera. After the three were moved away, I never learned where he went.'},
+ {id:'fiica', name:'Fiica', year:2024, status:'Remembered', chain:'fiico',
+  photos:['assets/cats/fiica-1.webp','assets/cats/fiica-2.webp','assets/cats/fiica-3.webp'],
+  story:'A tiny quiet kitten who grew to love playing chase and napping on my feet. I still wonder how she is.'},
+ {id:'fiico', name:'Fiico', year:2025, status:'Photo Memory', chain:'koren',
+  photos:['assets/cats/fiico-1.webp','assets/cats/fiico-2.webp','assets/cats/fiico-5.webp','assets/cats/fiico-6.webp','assets/cats/fiico-3.webp','assets/cats/fiico-4.webp'],
+  story:'A quiet girl who looks at you for a long, long time. Later I saw her on my way home. She has a new human now.'},
+ {id:'grey', name:'Grey', year:2025, status:'Remembered',
+  photos:['assets/cats/grey-1.webp','assets/cats/grey-2.webp'],
+  story:'Our light grey teenager at home, so loved by the family. One day Grey was gone. I still hope someone is being kind to Grey.'}
+];
+// ===============================================
+
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => Object.assign(document.createElement(tag), {className: cls || '', textContent: text || ''});
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const blank = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#382d63"/><path d="M80 170V80l45 40h50l45-40v90c0 90-140 90-140 0z" fill="#b9aee6"/><text x="150" y="275" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#fff">Photo coming soon</text></svg>');
+const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('seen')), {threshold: .15});
+
+function paws(x, y) {
+ for (let i = 0; i < 6; i++) {
+  const p = el('span', 'spark', i % 2 ? '🐾' : '✨');
+  p.style.cssText = `left:${x}px;top:${y}px;--dx:${(Math.random() - .5) * 140}px;animation-delay:${i * 60}ms`;
+  document.body.append(p); setTimeout(() => p.remove(), 1800);
+ }
+}
+
+function makeCard(cat) {
+ const card = el('article', 'card'), inner = el('div', 'inner'), front = el('div', 'face'), back = el('div', 'face back-face');
+ card.id = cat.id;
+ const photo = el('div', 'photo'), img = el('img'), count = el('span', 'count');
+ let i = 0, startX = 0, swiped = false;
+ const go = step => {
+  i = (i + step + cat.photos.length) % cat.photos.length;
+  img.replaceWith(img); // ulang animasi
+  img.onerror = () => { img.onerror = null; img.src = blank; };
+  img.src = cat.photos[i]; img.alt = `${cat.name}, photo ${i + 1}`;
+  count.textContent = `${i + 1} / ${cat.photos.length}`;
+ };
+ img.draggable = false; photo.append(img);
+ if (cat.photos.length > 1) {
+  for (const [cls, step, icon, label] of [['prev', -1, '‹', 'Previous photo'], ['next', 1, '›', 'Next photo']]) {
+   const b = el('button', cls, icon); b.setAttribute('aria-label', label);
+   b.onclick = e => { e.stopPropagation(); go(step); };
+   photo.append(b);
+  }
+  photo.append(count);
+  photo.onpointerdown = e => { startX = e.clientX; swiped = false; };
+  photo.onpointerup = e => { const d = e.clientX - startX; if (Math.abs(d) > 35) { swiped = true; go(d < 0 ? 1 : -1); } };
+ }
+ go(0);
+ const read = el('button', '', 'Read the story');
+ front.append(photo, el('h2', '', cat.name), el('p', '', String(cat.year)), read);
+
+ const love = el('button', '', '🐾 Send a paw');
+ love.onclick = e => { e.stopPropagation(); const r = love.getBoundingClientRect(); paws(r.left + r.width / 2, r.top); };
+ const close = el('button', '', 'See photos');
+ back.append(el('span', 'badge', cat.status), el('h2', '', cat.name), el('p', '', cat.story), love);
+ const friend = CATS.find(c => c.id === cat.chain);
+ if (friend) {
+  const next = el('button', '', `Next: ${friend.name}’s story`);
+  next.onclick = e => {
+   e.stopPropagation(); filter('All');
+   const t = document.getElementById(friend.id);
+   t.classList.add('seen'); t.setFlip(true);
+   t.scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'center'});
+  };
+  back.append(next);
+ }
+ back.append(close);
+
+ card.setFlip = on => { card.classList.toggle('flip', on); front.inert = on; back.inert = !on; };
+ card.setFlip(false);
+ inner.onclick = () => { if (swiped) { swiped = false; return; } card.setFlip(!card.classList.contains('flip')); };
+ // miring 3D mengikuti mouse
+ card.onpointermove = e => {
+  if (e.pointerType !== 'mouse' || calm) return;
+  const r = card.getBoundingClientRect();
+  card.style.transform = `perspective(900px) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 8}deg) rotateY(${((e.clientX - r.left) / r.width - .5) * 8}deg)`;
+ };
+ card.onpointerleave = () => card.style.transform = '';
+ inner.append(front, back); card.append(inner); seen.observe(card);
+ return card;
+}
+
+const cards = CATS.map(makeCard);
+$('#list').append(...cards);
+const empty = el('p', '', 'More stories from this year are coming soon.');
+$('#list').append(empty);
+function filter(year) {
+ let n = 0;
+ cards.forEach((c, i) => { c.hidden = year !== 'All' && CATS[i].year !== year; if (!c.hidden) n++; });
+ empty.hidden = n > 0;
+ document.querySelectorAll('#years button').forEach(b => b.classList.toggle('on', b.textContent === String(year)));
+}
+const first = Math.min(2020, ...CATS.map(c => c.year));
+['All', ...Array.from({length: 2026 - first + 1}, (_, i) => first + i)].forEach(y => {
+ const b = el('button', '', String(y)); b.onclick = () => filter(y); $('#years').append(b);
+});
+filter('All');
+
+// Partikel cahaya hangat
+const cv = $('#dust'), ctx = cv.getContext('2d');
+let dots = [];
+function size() {
+ cv.width = innerWidth; cv.height = innerHeight;
+ dots = Array.from({length: Math.min(60, innerWidth / 14 | 0)}, () => ({x: Math.random() * cv.width, y: Math.random() * cv.height, r: Math.random() * 2 + .6, v: Math.random() * .25 + .08, p: Math.random() * 7}));
+}
+function draw(t) {
+ ctx.clearRect(0, 0, cv.width, cv.height);
+ for (const d of dots) {
+  d.y -= d.v; if (d.y < -5) d.y = cv.height + 5;
+  ctx.fillStyle = `rgba(246,169,43,${.25 + .2 * Math.sin(t / 900 + d.p)})`;
+  ctx.beginPath(); ctx.arc(d.x + Math.sin(t / 2000 + d.p) * 12, d.y, d.r, 0, 7); ctx.fill();
+ }
+ if (!calm) requestAnimationFrame(draw);
+}
+addEventListener('resize', () => { size(); if (calm) draw(0); });
+size(); draw(0);
+</script>
+</body>
+</html>
