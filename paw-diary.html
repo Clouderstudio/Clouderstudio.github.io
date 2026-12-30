@@ -4,80 +4,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cats I’ve Met | Clouderstudio</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Caveat:wght@600&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Caveat:wght@600&family=Figtree:wght@400;600&display=swap">
 <style>
+:root{--ink:#1c1630;--plum:#382d63;--paper:#f3ead8;--amber:#f6a92b;--soft:#5a4f73}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:400 1rem/1.6 Figtree,system-ui,sans-serif;background:radial-gradient(circle at 50% 0,#453478,#1c1630 55%) fixed #1c1630;color:#f3ead8;min-height:100vh;padding:1.2rem}
+body{font:400 1rem/1.6 Figtree,system-ui,sans-serif;background:var(--ink);color:var(--paper);min-height:100vh;padding:1.2rem}
+/* Latar: cahaya lampu meja dan serat kertas, statis agar ringan di HP */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .93 0 0 0 0 .82 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(70% 45% at 50% 0,#f6a92b24,transparent 70%),radial-gradient(120% 75% at 50% 0,#453478,#1c1630 70%)}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 header,main,nav{position:relative;max-width:1100px;margin:0 auto;text-align:center}
-h1{font:800 clamp(2.6rem,10vw,5.5rem)/1 'Bricolage Grotesque',sans-serif;margin:2rem 0 .5rem}
-header p{color:#f6a92b;font-weight:600}
-button,.back{font:600 .95rem Figtree,sans-serif;cursor:pointer;border:2px solid #f6a92b;border-radius:99px;background:none;color:inherit;padding:.45rem 1rem;text-decoration:none}
-.back{display:inline-block}
+h1{font:400 clamp(2.5rem,11vw,5rem)/1.05 'Young Serif',Georgia,serif;margin:1.6rem 0 .4rem;text-wrap:balance}
+header p{font:600 1.6rem/1.2 Caveat,cursive;color:var(--amber)}
+button,.back{font:600 .92rem Figtree,system-ui,sans-serif;cursor:pointer;min-height:44px;border:2px solid var(--amber);border-radius:99px;background:none;color:inherit;padding:.4rem 1rem;text-decoration:none}
+.back{display:inline-flex;align-items:center}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:1.8rem auto}
-nav .on{background:#f6a92b;color:#1c1630}
+.face :focus-visible{outline-color:var(--ink);outline-offset:1px}
+nav{display:flex;gap:.4rem;margin:1.1rem auto;padding:6px 2px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;font-variant-numeric:tabular-nums}
+nav button:first-child{margin-left:auto}nav button:last-child{margin-right:auto}
+nav .on{background:var(--amber);color:var(--ink)}
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:2.2rem;padding:1rem 0 4rem;align-items:start}
-.card{perspective:1200px;width:100%;max-width:340px;margin:0 auto;opacity:0;translate:0 40px;transition:opacity .7s,translate .7s,transform .2s;rotate:-1.5deg}
+main>p{grid-column:1/-1}
+.card{position:relative;perspective:1200px;width:100%;max-width:340px;margin:0 auto;opacity:0;translate:0 40px;transition:opacity .7s,translate .35s,transform .2s;rotate:-1.5deg}
 .card:nth-child(even){rotate:1.5deg}
 .card.seen{opacity:1;translate:0 0}
-.inner{display:grid;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.3,.5,1);cursor:pointer}
+/* Hanya sisi depan yang menentukan tinggi kartu, jadi semua kartu seragam */
+.inner{position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.3,.5,1),scale .15s;cursor:pointer}
+.inner:active{scale:.985}
 .flip .inner{transform:rotateY(180deg)}
-.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#f3ead8;color:#1c1630;padding:.8rem .8rem 1rem;border-radius:8px;box-shadow:0 18px 40px #0007}
-.back-face{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.8rem;padding:1.2rem;max-height:460px;overflow-y:auto}
-.photo{position:relative;aspect-ratio:1;background:#382d63;overflow:hidden;touch-action:pan-y}
-.photo img,.photo video{width:100%;height:100%;object-fit:cover;animation:show .6s}
+.face{position:relative;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);color:var(--ink);padding:.75rem .75rem 1.1rem;border-radius:5px;box-shadow:0 2px 3px #0005,0 16px 34px #0006;transition:box-shadow .25s}
+@media(hover:hover){.card.seen:hover{translate:0 -5px}.card:hover .face{box-shadow:0 3px 4px #0005,0 26px 48px #0009}.face button:hover,nav button:not(.on):hover,.back:hover{background:#f6a92b33}}
+.back-face{position:absolute;inset:0;transform:rotateY(180deg);display:flex;flex-direction:column;gap:.55rem;padding:1rem .85rem .85rem}
+.photo{position:relative;aspect-ratio:1;background:var(--plum);overflow:hidden;touch-action:pan-y}
+.photo img,.photo video{display:block;width:100%;height:100%;object-fit:cover;animation:show .6s}
 .photo [hidden]{display:none}
 @keyframes show{from{opacity:0;transform:scale(1.12)}}
-.photo button{position:absolute;top:50%;translate:0 -50%;background:#1c1630cc;color:#fff;border:0;width:38px;height:38px;padding:0}
-.prev{left:.4rem}.next{right:.4rem}
-.count{position:absolute;bottom:.4rem;right:.5rem;background:#1c1630cc;color:#fff;font-size:.75rem;padding:0 .5rem;border-radius:99px}
-h2{font:600 2.1rem/1.2 Caveat,cursive;margin-top:.5rem}
-.badge{font-size:.8rem;font-weight:600;background:#1c1630;color:#f6a92b;padding:.15rem .8rem;border-radius:99px}
-.face button:not(.photo button){color:#1c1630}
+.photo button{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;padding:0;border:0;background:#1c1630a6;color:#fff;font-size:1.4rem}
+.prev{left:.35rem}.next{right:.35rem}
+.count{position:absolute;bottom:.45rem;right:.45rem;background:#1c1630d9;color:#fff;font-size:.72rem;font-weight:600;font-variant-numeric:tabular-nums;padding:.05rem .55rem;border-radius:4px;pointer-events:none}
+h2{font:600 clamp(1.7rem,8vw,2.1rem)/1.2 Caveat,cursive;margin-top:.4rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.face p{line-height:1.5}
+.face button{color:var(--ink);border-color:#b8740a}
+.head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-bottom:2px dashed #1c163033;padding-bottom:.4rem}
+.head h2{margin:0;min-width:0}
+.badge{flex:none;font-size:.72rem;font-weight:600;background:var(--ink);color:var(--amber);padding:.1rem .65rem;border-radius:99px}
+.story{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#38296355 transparent;text-align:left;padding-right:.3rem}
+.story>p{font-size:.95rem;line-height:1.65}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.actions button{padding:.3rem .5rem;font-size:.85rem;line-height:1.2}
+.actions .more{grid-column:1/-1;order:1}
+.actions [data-paw-id]{background:var(--amber);border-color:var(--amber)}
+.card:has(.card-tape.sent) [data-paw-id]{background:#ffd6d6;border-color:#ffd6d6;cursor:default}
 .spark{position:fixed;pointer-events:none;font-size:1.3rem;animation:rise 1.2s ease-out forwards;z-index:5}
 @keyframes rise{to{transform:translate(var(--dx),-120px) scale(1.5);opacity:0}}
 /* silsilah */
-.tree{width:100%}.mom{display:inline-block;border:2px solid #f6a92b;border-radius:99px;padding:.1rem .9rem}
-.mom+.kits{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;border-top:2px solid #f6a92b;margin:1rem 18% 0;position:relative}
-.mom+.kits{margin:1rem 0 0;border:0}.mom+.kits:before{content:"";position:absolute;top:-1rem;left:25%;right:25%;height:1rem;border:2px solid #f6a92b;border-bottom:0}
-.kits div{display:flex;flex-direction:column;align-items:center;line-height:1.3;padding-top:.3rem}
-.kits span,.kits img{width:64px;height:64px;border-radius:50%;background:#382d63;object-fit:cover;display:grid;place-items:center;font-size:1.5rem}
-.kits b{font-size:.85rem}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-.card-tape {
-  position: absolute;
-  top: -10px;
-  right: -8px;
-  z-index: 6;
-  padding: 5px 12px;
-  background: rgba(245, 232, 199, 0.88);
-  color: #3b2f24;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  border-left: 1px dashed rgba(59, 47, 36, 0.25);
-  border-right: 1px dashed rgba(59, 47, 36, 0.25);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
-  backdrop-filter: blur(2px);
-  transform: rotate(7deg);
-  pointer-events: none;
-  border-radius: 2px;
-}
-.card-tape.sent {
-  background: rgba(255, 214, 214, 0.92);
-}
-.card-views {
-  position: absolute;
-  bottom: 10px;
-  left: 12px;
-  z-index: 5;
-  font-size: 11px;
-  font-weight: 600;
-  opacity: 0.72;
-  pointer-events: none;
-}
+.tree{width:100%;text-align:center;margin-top:1rem}
+.mom{display:inline-block;border:2px solid var(--amber);border-radius:99px;padding:.1rem .8rem;font-size:.85rem}
+.kits{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:1rem;position:relative}
+.kits:before{content:"";position:absolute;top:-1rem;left:25%;right:25%;height:1rem;border:2px solid var(--amber);border-bottom:0}
+.kits div{display:flex;flex-direction:column;align-items:center;gap:.2rem;line-height:1.3;padding-top:.3rem}
+.kits span,.kits img{width:60px;height:60px;border-radius:50%;background:var(--plum);object-fit:cover;display:grid;place-items:center;font-size:1.5rem}
+.kits b{font-size:.8rem}.kits small{font-size:.75rem;color:var(--soft)}
+.kits button{margin-top:auto;font-size:.8rem;padding:.2rem .8rem}
+.card-tape{position:absolute;top:-10px;right:-8px;z-index:6;padding:5px 14px;background:repeating-linear-gradient(115deg,#f5e8c7f2 0 6px,#ecdcb3f2 6px 12px);color:#3b2f24;font-size:12px;font-weight:700;border-left:2px dashed #3b2f2440;border-right:2px dashed #3b2f2440;box-shadow:0 3px 8px #0003;transform:rotate(7deg);pointer-events:none}
+.card-tape.sent{background:#ffd6d6f2}
+.card-views{position:absolute;bottom:8px;left:12px;font-size:11px;font-weight:600;color:var(--soft);pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.spark{display:none}.inner:active{scale:1}}
 </style>
 </head>
 <body>
@@ -180,7 +173,7 @@ function makeCard(cat) {
   img.hidden = isVideo; video.hidden = !isVideo;
   if (isVideo) { video.src = src; if (!calm) video.play().catch(() => {}); }
   else { video.pause(); img.src = src; img.alt = `${cat.name}, photo ${i + 1}`; }
-  count.textContent = `${i + 1} / ${cat.photos.length}`;
+  count.textContent = `${isVideo ? 'Video' : 'Photo'} ${i + 1}/${cat.photos.length}`;
  };
  img.draggable = false;
  const video = Object.assign(el('video'), {muted: true, loop: true, playsInline: true, controls: calm, preload: 'metadata'});
@@ -202,16 +195,20 @@ function makeCard(cat) {
  const love = el('button', '', '🐾 Send a paw'); love.dataset.pawId = cat.id;
  love.onclick = e => { e.stopPropagation(); const r = love.getBoundingClientRect(); paws(r.left + r.width / 2, r.top); if (window.pawStats) window.pawStats.sendPaw(cat.id, love); };
  const close = el('button', '', 'See photos');
- back.append(el('span', 'badge', cat.status), el('h2', '', cat.name), el('p', '', cat.story));
- if (cat.kits) back.append(tree(cat));
- back.append(love);
+ // Belakang kartu: judul tetap, cerita bergulir, tombol tetap di bawah
+ const head = el('div', 'head'), story = el('div', 'story'), actions = el('div', 'actions');
+ head.append(el('h2', '', cat.name), el('span', 'badge', cat.status));
+ story.tabIndex = 0; story.setAttribute('role', 'region'); story.setAttribute('aria-label', `${cat.name}'s story`);
+ story.append(el('p', '', cat.story));
+ if (cat.kits) story.append(tree(cat));
+ actions.append(love, close);
  const friend = CATS.find(c => c.id === cat.chain);
  if (friend) {
-  const next = el('button', '', `Next: ${friend.name}’s story`);
+  const next = el('button', 'more', `Next: ${friend.name}’s story`);
   next.onclick = e => { e.stopPropagation(); goTo(friend.id); };
-  back.append(next);
+  actions.append(next);
  }
- back.append(close);
+ back.append(head, story, actions);
 
  // Auto-slide idle random (1 -> 2 -> 3 -> balik ke 1)
   if (cat.photos && cat.photos.filter(Boolean).length > 1) {
@@ -254,7 +251,7 @@ function filter(year) {
  let n = 0;
  cards.forEach((c, i) => { c.hidden = year !== 'All' && CATS[i].year !== year; if (!c.hidden) n++; });
  empty.hidden = n > 0;
- document.querySelectorAll('#years button').forEach(b => b.classList.toggle('on', b.textContent === String(year)));
+ document.querySelectorAll('#years button').forEach(b => { const on = b.textContent === String(year); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
 }
 const first = Math.min(2020, ...CATS.map(c => c.year));
 ['All', ...Array.from({length: 2026 - first + 1}, (_, i) => first + i)].forEach(y => {
@@ -395,52 +392,6 @@ size(); draw(0);
   }
   window.addEventListener('load', runLoad);
   setTimeout(runLoad, 800);
-})();
-</script>
-
-<script>
-(() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  function setupAutoSlide() {
-    document.querySelectorAll('.card').forEach((card, idx) => {
-      // Cari tombol "next" / titik slide di sisi depan kartu
-      const front = card.querySelector('.face:not(.back-face)') || card;
-      const nextBtn = front.querySelector('[aria-label*="next" i], .next, .slide-next, button.r');
-      const dots = front.querySelectorAll('.dots button, .dot, .pager button');
-      const hasMulti = !!nextBtn || dots.length > 1;
-      if (!hasMulti) return;
-
-      let paused = false;
-      let timer = null;
-
-      card.addEventListener('pointerenter', () => { paused = true; });
-      card.addEventListener('pointerleave', () => { paused = false; });
-
-      const step = () => {
-        const isFlipped = card.classList.contains('flip');
-        const isVisible = !card.hidden && card.offsetParent !== null;
-        if (!paused && !isFlipped && isVisible) {
-          if (nextBtn) {
-            nextBtn.click();
-          } else if (dots.length > 1) {
-            const cur = [...dots].findIndex(d => d.classList.contains('on') || d.classList.contains('active') || d.getAttribute('aria-current') === 'true');
-            const nxt = (cur + 1) % dots.length;
-            dots[nxt].click();
-          }
-        }
-        // Jeda random 4.5s – 7.5s biar tiap kartu punya ritme sendiri
-        const nextDelay = 4500 + Math.random() * 3000;
-        timer = setTimeout(step, nextDelay);
-      };
-
-      // Start awal diacak per kartu supaya tidak ganti foto barengan
-      const initialDelay = 2000 + (idx * 650) + Math.random() * 2500;
-      timer = setTimeout(step, initialDelay);
-    });
-  }
-
-  window.addEventListener('load', () => setTimeout(setupAutoSlide, 800));
 })();
 </script>
 
