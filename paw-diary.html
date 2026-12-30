@@ -26,7 +26,8 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),
 .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#f3ead8;color:#1c1630;padding:.8rem .8rem 1rem;border-radius:8px;box-shadow:0 18px 40px #0007}
 .back-face{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1.4rem}
 .photo{position:relative;aspect-ratio:1;background:#382d63;overflow:hidden;touch-action:pan-y}
-.photo img{width:100%;height:100%;object-fit:cover;animation:show .6s}
+.photo img,.photo video{width:100%;height:100%;object-fit:cover;animation:show .6s}
+.photo [hidden]{display:none}
 @keyframes show{from{opacity:0;transform:scale(1.12)}}
 .photo button{position:absolute;top:50%;translate:0 -50%;background:#1c1630cc;color:#fff;border:0;width:38px;height:38px;padding:0}
 .prev{left:.4rem}.next{right:.4rem}
@@ -53,8 +54,11 @@ h2{font:600 2.1rem/1.2 Caveat,cursive;margin-top:.5rem}
 // ===== DATA KUCING: tambah sendiri di sini =====
 // photos: boleh 1 atau banyak. chain: id kucing lanjutan cerita.
 const CATS = [
+ {id:'grey', name:'Grey', year:2020, status:'Remembered',
+  photos:['assets/cats/grey-1.webp','assets/cats/grey-2.webp','assets/cats/grey-3.webp','assets/cats/grey-video-1.mp4','assets/cats/grey-video-2.mp4'],
+  story:'Our grey kitten who grew into a playful teenager at home, so loved by the family. One day Grey was gone. I still hope someone is being kind to Grey.'},
  {id:'koren', name:'Koren', year:2024, status:'Remembered', chain:'fiica',
-  photos:['assets/cats/koren-3.webp','assets/cats/koren-4.webp','assets/cats/koren-6.webp','assets/cats/koren-7.webp','assets/cats/koren-8.webp','assets/cats/koren-5.webp','assets/cats/koren-9.webp','assets/cats/koren-1.webp','assets/cats/koren-2.webp'],
+  photos:['assets/cats/koren-3.webp','assets/cats/koren-4.webp','assets/cats/koren-6.webp','assets/cats/koren-7.webp','assets/cats/koren-8.webp','assets/cats/koren-5.webp','assets/cats/koren-9.webp','assets/cats/koren-1.webp','assets/cats/koren-2.webp','assets/cats/koren-10.webp','assets/cats/koren-11.webp'],
   story:'The first one I met. Shy at first, then a regular visitor. Once he came in hurt near his eye, and later rested calmly for my camera. After the three were moved away, I never learned where he went.'},
  {id:'fiica', name:'Fiica', year:2024, status:'Remembered', chain:'fiico',
   photos:['assets/cats/fiica-1.webp','assets/cats/fiica-2.webp','assets/cats/fiica-3.webp','assets/cats/fiica-4.webp','assets/cats/fiica-5.webp','assets/cats/fiica-6.webp','assets/cats/fiica-7.webp','assets/cats/fiica-8.webp'],
@@ -62,9 +66,9 @@ const CATS = [
  {id:'fiico', name:'Fiico', year:2025, status:'Photo Memory', chain:'koren',
   photos:['assets/cats/fiico-1.webp','assets/cats/fiico-2.webp','assets/cats/fiico-3.webp','assets/cats/fiico-4.webp','assets/cats/fiico-5.webp','assets/cats/fiico-6.webp','assets/cats/fiico-7.webp','assets/cats/fiico-8.webp'],
   story:'A quiet girl who looks at you for a long, long time. Later I saw her on my way home. She has a new human now.'},
- {id:'grey', name:'Grey', year:2025, status:'Remembered',
-  photos:['assets/cats/grey-1.webp','assets/cats/grey-2.webp'],
-  story:'Our light grey teenager at home, so loved by the family. One day Grey was gone. I still hope someone is being kind to Grey.'}
+ {id:'gimngue', name:'Gimngue', year:2025, status:'Remembered',
+  photos:['assets/cats/gimngue-1.webp','assets/cats/gimngue-2.webp','assets/cats/gimngue-3.webp','assets/cats/gimngue-4.webp','assets/cats/gimngue-5.webp','assets/cats/gimngue-6.webp'],
+  story:'A tiny orange boy given to us without his mother. Sometimes another mother cat at home nursed him, even when she was not keen. Here he sleeps soundly on my lap. I am sorry we could not care for you better.'}
 ];
 // ===============================================
 
@@ -91,10 +95,15 @@ function makeCard(cat) {
   i = (i + step + cat.photos.length) % cat.photos.length;
   img.replaceWith(img); // ulang animasi
   img.onerror = () => { img.onerror = null; img.src = blank; };
-  img.src = cat.photos[i]; img.alt = `${cat.name}, photo ${i + 1}`;
+  const src = cat.photos[i], isVideo = src.endsWith('.mp4');
+  img.hidden = isVideo; video.hidden = !isVideo;
+  if (isVideo) { video.src = src; if (!calm) video.play().catch(() => {}); }
+  else { video.pause(); img.src = src; img.alt = `${cat.name}, photo ${i + 1}`; }
   count.textContent = `${i + 1} / ${cat.photos.length}`;
  };
- img.draggable = false; photo.append(img);
+ img.draggable = false;
+ const video = Object.assign(el('video'), {muted: true, loop: true, playsInline: true, controls: calm, preload: 'metadata'});
+ photo.append(img, video);
  if (cat.photos.length > 1) {
   for (const [cls, step, icon, label] of [['prev', -1, '‹', 'Previous photo'], ['next', 1, '›', 'Next photo']]) {
    const b = el('button', cls, icon); b.setAttribute('aria-label', label);
