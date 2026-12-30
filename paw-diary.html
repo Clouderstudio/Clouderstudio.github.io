@@ -37,6 +37,13 @@ h2{font:600 2.1rem/1.2 Caveat,cursive;margin-top:.5rem}
 .face button:not(.photo button){color:#1c1630}
 .spark{position:fixed;pointer-events:none;font-size:1.3rem;animation:rise 1.2s ease-out forwards;z-index:5}
 @keyframes rise{to{transform:translate(var(--dx),-120px) scale(1.5);opacity:0}}
+/* silsilah */
+.tree{width:100%}.mom{display:inline-block;border:2px solid #f6a92b;border-radius:99px;padding:.1rem .9rem}
+.mom+.kits{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;border-top:2px solid #f6a92b;margin:1rem 18% 0;position:relative}
+.mom+.kits{margin:1rem 0 0;border:0}.mom+.kits:before{content:"";position:absolute;top:-1rem;left:25%;right:25%;height:1rem;border:2px solid #f6a92b;border-bottom:0}
+.kits div{display:flex;flex-direction:column;align-items:center;line-height:1.3;padding-top:.3rem}
+.kits span,.kits img{width:64px;height:64px;border-radius:50%;background:#382d63;object-fit:cover;display:grid;place-items:center;font-size:1.5rem}
+.kits b{font-size:.85rem}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -45,7 +52,7 @@ h2{font:600 2.1rem/1.2 Caveat,cursive;margin-top:.5rem}
 <header>
  <a class="back" href="index.html">Back to Portfolio</a>
  <h1>Cats I’ve Met</h1>
- <p>Paw Diary, 2020 to 2026</p>
+ <p>Paw Diary, 2019 to 2026</p>
 </header>
 <nav id="years" aria-label="Filter by year"></nav>
 <main id="list"></main>
@@ -61,15 +68,27 @@ const CATS = [
   photos:['assets/cats/koren-3.webp','assets/cats/koren-4.webp','assets/cats/koren-6.webp','assets/cats/koren-7.webp','assets/cats/koren-8.webp','assets/cats/koren-5.webp','assets/cats/koren-9.webp','assets/cats/koren-1.webp','assets/cats/koren-2.webp','assets/cats/koren-10.webp','assets/cats/koren-11.webp'],
   story:'The first one I met. Shy at first, then a regular visitor. Once he came in hurt near his eye, and later rested calmly for my camera. After the three were moved away, I never learned where he went.'},
  {id:'fiica', name:'Fiica', year:2024, status:'Remembered', chain:'fiico',
-  photos:['assets/cats/fiica-1.webp','assets/cats/fiica-2.webp','assets/cats/fiica-3.webp','assets/cats/fiica-4.webp','assets/cats/fiica-5.webp','assets/cats/fiica-6.webp','assets/cats/fiica-7.webp','assets/cats/fiica-8.webp'],
+  photos:['assets/cats/fiica-1.webp','assets/cats/fiica-2.webp','assets/cats/fiica-3.webp','assets/cats/fiica-4.webp','assets/cats/fiica-5.webp','assets/cats/fiica-6.webp','assets/cats/fiica-7.webp','assets/cats/fiica-8.webp','assets/cats/fiica-9.webp'],
   story:'A tiny quiet kitten who grew to love playing chase and napping on my feet. I still wonder how she is.'},
- {id:'fiico', name:'Fiico', year:2025, status:'Photo Memory', chain:'koren',
+ {id:'fiico', name:'Fiico', year:2024, status:'Photo Memory', chain:'koren',
   photos:['assets/cats/fiico-1.webp','assets/cats/fiico-2.webp','assets/cats/fiico-3.webp','assets/cats/fiico-4.webp','assets/cats/fiico-5.webp','assets/cats/fiico-6.webp','assets/cats/fiico-7.webp','assets/cats/fiico-8.webp'],
   story:'A quiet girl who looks at you for a long, long time. Later I saw her on my way home. She has a new human now.'},
  {id:'gimngue', name:'Gimngue', year:2025, status:'Remembered',
   photos:['assets/cats/gimngue-1.webp','assets/cats/gimngue-2.webp','assets/cats/gimngue-3.webp','assets/cats/gimngue-4.webp','assets/cats/gimngue-5.webp','assets/cats/gimngue-6.webp'],
-  story:'A tiny orange boy given to us without his mother. Sometimes another mother cat at home nursed him, even when she was not keen. Here he sleeps soundly on my lap. I am sorry we could not care for you better.'}
+  story:'A tiny orange boy given to us without his mother. Sometimes another mother cat at home nursed him, even when she was not keen. Here he sleeps soundly on my lap. I am sorry we could not care for you better.'},
+ {id:'leo', name:'Leo', year:2019, status:'Remembered',
+  photos:['assets/cats/leo-1.webp'],
+  story:'A small black sweetheart, one of two siblings. He often had fevers and got sick easily, but he was always good.'},
+ {id:'anakbulu', name:'Anak Bulu', year:2020, status:'Remembered',
+  photos:['assets/cats/anakbulu-1.webp','assets/cats/anakbulu-2.webp'],
+  story:'Anak bulu means little furry one. I adopted this tiny tabby while living in a dorm where cats were not welcome. I never gave a name, and I cannot remember where this little one went.'},
+ {id:'lingling', name:'Lingling', year:2024, status:'Remembered',
+  photos:['assets/cats/lingling-1.webp','assets/cats/lingling-2.webp','assets/cats/lingling-3.webp','assets/cats/lingling-4.webp','assets/cats/lingling-5.webp','assets/cats/lingling-6.webp','assets/cats/lingling-7.webp','assets/cats/lingling-8.webp','assets/cats/lingling-9.webp','assets/cats/lingling-10.webp','assets/cats/lingling-11.webp','assets/cats/lingling-12.webp','assets/cats/lingling-13.webp'],
+  story:'Loving, friendly and happiest at home. She even cared for kittens that were not hers. When a bossy black cat took over the house she no longer felt at ease, and she left. One of her little ones later wandered off too.',
+  kits:[{name:'Anak Bulu Arang', note:'Charcoal grey', photo:''},
+        {name:'Anak Bulu Latte', note:'Grey, white and latte', photo:''}]}
 ];
+CATS.sort((a, b) => a.year - b.year);
 // ===============================================
 
 const $ = s => document.querySelector(s);
@@ -84,6 +103,17 @@ function paws(x, y) {
   p.style.cssText = `left:${x}px;top:${y}px;--dx:${(Math.random() - .5) * 140}px;animation-delay:${i * 60}ms`;
   document.body.append(p); setTimeout(() => p.remove(), 1800);
  }
+}
+
+// Silsilah: isi photo dengan path file kalau fotonya sudah ada
+function tree(cat) {
+ const box = el('div', 'tree'), row = el('div', 'kits');
+ for (const k of cat.kits) {
+  const kid = el('div'), pic = k.photo ? Object.assign(el('img'), {src: k.photo, alt: k.name}) : el('span', '', '🐾');
+  kid.append(pic, el('b', '', k.name), el('small', '', k.note)); row.append(kid);
+ }
+ box.append(el('b', 'mom', `${cat.name}, the mother`), row);
+ return box;
 }
 
 function makeCard(cat) {
@@ -121,7 +151,9 @@ function makeCard(cat) {
  const love = el('button', '', '🐾 Send a paw');
  love.onclick = e => { e.stopPropagation(); const r = love.getBoundingClientRect(); paws(r.left + r.width / 2, r.top); };
  const close = el('button', '', 'See photos');
- back.append(el('span', 'badge', cat.status), el('h2', '', cat.name), el('p', '', cat.story), love);
+ back.append(el('span', 'badge', cat.status), el('h2', '', cat.name), el('p', '', cat.story));
+ if (cat.kits) back.append(tree(cat));
+ back.append(love);
  const friend = CATS.find(c => c.id === cat.chain);
  if (friend) {
   const next = el('button', '', `Next: ${friend.name}’s story`);
