@@ -362,5 +362,54 @@ if (old || location.hash === '#colors') {
 }
 spy();
 </script>
+ <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+ <script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  // 1. Entrance hero (judul, gambar kucing hero-cat.webp, dan teks pengantar)
+  gsap.from('h1, .hero img, [src*="hero-cat.webp"], header p', {
+    y: 28,
+    opacity: 0,
+    duration: 0.85,
+    stagger: 0.12,
+    ease: 'power3.out',
+    clearProps: 'transform'
+  });
+
+  // 2. Parallax halus untuk gambar hero saat scroll
+  const heroImg = document.querySelector('[src*="hero-cat.webp"]');
+  if (heroImg) {
+    gsap.to(heroImg, {
+      y: 36,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: heroImg,
+        start: 'top center',
+        end: 'bottom top',
+        scrub: true
+      }
+    });
+  }
+
+  // 3. Scroll reveal untuk setiap section di bawah hero
+  gsap.utils.toArray('main section, .section, .card').forEach((el) => {
+    gsap.from(el, {
+      y: 30,
+      opacity: 0,
+      duration: 0.7,
+      ease: 'power2.out',
+      clearProps: 'transform',
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 85%',
+        once: true
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
