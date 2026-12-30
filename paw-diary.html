@@ -357,5 +357,51 @@ size(); draw(0);
   setTimeout(() => window.pawStats.load(), 150);
 })();
 </script>
+
+<script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  function setupAutoSlide() {
+    document.querySelectorAll('.card').forEach((card, idx) => {
+      // Cari tombol "next" / titik slide di sisi depan kartu
+      const front = card.querySelector('.face:not(.back-face)') || card;
+      const nextBtn = front.querySelector('[aria-label*="next" i], .next, .slide-next, button.r');
+      const dots = front.querySelectorAll('.dots button, .dot, .pager button');
+      const hasMulti = !!nextBtn || dots.length > 1;
+      if (!hasMulti) return;
+
+      let paused = false;
+      let timer = null;
+
+      card.addEventListener('pointerenter', () => { paused = true; });
+      card.addEventListener('pointerleave', () => { paused = false; });
+
+      const step = () => {
+        const isFlipped = card.classList.contains('flip');
+        const isVisible = !card.hidden && card.offsetParent !== null;
+        if (!paused && !isFlipped && isVisible) {
+          if (nextBtn) {
+            nextBtn.click();
+          } else if (dots.length > 1) {
+            const cur = [...dots].findIndex(d => d.classList.contains('on') || d.classList.contains('active') || d.getAttribute('aria-current') === 'true');
+            const nxt = (cur + 1) % dots.length;
+            dots[nxt].click();
+          }
+        }
+        // Jeda random 4.5s – 7.5s biar tiap kartu punya ritme sendiri
+        const nextDelay = 4500 + Math.random() * 3000;
+        timer = setTimeout(step, nextDelay);
+      };
+
+      // Start awal diacak per kartu supaya tidak ganti foto barengan
+      const initialDelay = 2000 + (idx * 650) + Math.random() * 2500;
+      timer = setTimeout(step, initialDelay);
+    });
+  }
+
+  window.addEventListener('load', () => setTimeout(setupAutoSlide, 800));
+})();
+</script>
 </body>
 </html>
