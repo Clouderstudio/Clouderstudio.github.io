@@ -298,46 +298,64 @@ size(); draw(0);
     if (n >= 1000) return (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1).replace(/\.0$/, '') + 'k';
     return String(n);
   };
-  const cache = {};
+
+  let cache = {};
+  try { cache = JSON.parse(localStorage.getItem('paw_cache') || '{}'); } catch {}
+
+  function applyStatsToDOM(id, data) {
+    if (!data) return;
+    const locked = localStorage.getItem('pawed_' + id);
+    const tape = document.querySelector(`[data-tape-id="${id}"]`);
+    if (tape) {
+      tape.textContent = `🐾 ${fmtNum(data.paws || 0)}`;
+      if (locked) tape.classList.add('sent');
+    }
+    const btn = document.querySelector(`[data-paw-id="${id}"]`);
+    if (btn) btn.textContent = locked ? `🐾 Sent (${fmtNum(data.paws || 0)})` : `🐾 Send a paw`;
+    const vw = document.querySelector(`[data-view-id="${id}"]`);
+    if (vw) vw.textContent = `👁 ${fmtNum(data.views || 0)}`;
+  }
+
+  function applyAllFromCache() {
+    Object.keys(cache).forEach(id => applyStatsToDOM(id, cache[id]));
+  }
+
   window.pawStats = {
     get: (id) => cache[id] || { paws: 0, views: 0 },
     async load() {
+      // 1. Tampilkan cache dulu agar tidak sempat terlihat 0
+      applyAllFromCache();
       try {
         const res = await fetch(SUPABASE_URL + '/rest/v1/cat_stats?select=cat_id,paws,views', { headers });
-        if (!res.ok) return;
+        if (!res.ok) {
+          console.warn('Supabase SELECT gagal:', res.status, await res.text());
+          return;
+        }
         const rows = await res.json();
         rows.forEach(r => {
-          cache[r.cat_id] = r;
-          const locked = localStorage.getItem('pawed_' + r.cat_id);
-          const tape = document.querySelector(`[data-tape-id="${r.cat_id}"]`);
-          if (tape) {
-            tape.textContent = `🐾 ${fmtNum(r.paws)}`;
-            if (locked) tape.classList.add('sent');
-          }
-          const btn = document.querySelector(`[data-paw-id="${r.cat_id}"]`);
-          if (btn) btn.textContent = locked ? `🐾 Sent (${fmtNum(r.paws)})` : `🐾 Send a paw`;
-          const vw = document.querySelector(`[data-view-id="${r.cat_id}"]`);
-          if (vw) vw.textContent = `👁 ${fmtNum(r.views || 0)}`;
+          cache[r.cat_id] = { paws: r.paws || 0, views: r.views || 0 };
+          applyStatsToDOM(r.cat_id, cache[r.cat_id]);
         });
-      } catch {}
+        try { localStorage.setItem('paw_cache', JSON.stringify(cache)); } catch {}
+      } catch (err) {
+        console.warn('Gagal load stats:', err);
+      }
     },
     async sendPaw(id, btn) {
       const lockKey = 'pawed_' + id;
-      if (localStorage.getItem(lockKey)) return; // Sudah terkunci 1x per perangkat
+      if (localStorage.getItem(lockKey)) return;
       localStorage.setItem(lockKey, '1');
       const cur = (cache[id]?.paws || 0) + 1;
       cache[id] = { ...(cache[id] || {}), paws: cur };
+      applyStatsToDOM(id, cache[id]);
       const tape = document.querySelector(`[data-tape-id="${id}"]`);
       if (tape) {
-        tape.textContent = `🐾 ${fmtNum(cur)}`;
-        tape.classList.add('sent');
         tape.animate([
           { transform: 'rotate(7deg) scale(1)' },
           { transform: 'rotate(4deg) scale(1.2)' },
           { transform: 'rotate(7deg) scale(1)' }
         ], { duration: 260, easing: 'ease-out' });
       }
-      if (btn) btn.textContent = `🐾 Sent (${fmtNum(cur)})`;
       try {
         const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/increment_paw', {
           method: 'POST', headers, body: JSON.stringify({ target_cat: id })
@@ -345,8 +363,8 @@ size(); draw(0);
         if (res.ok) {
           const n = await res.json();
           cache[id].paws = n;
-          if (tape) tape.textContent = `🐾 ${fmtNum(n)}`;
-          if (btn) btn.textContent = `🐾 Sent (${fmtNum(n)})`;
+          applyStatsToDOM(id, cache[id]);
+          try { localStorage.setItem('paw_cache', JSON.stringify(cache)); } catch {}
         }
       } catch {}
     },
@@ -361,13 +379,22 @@ size(); draw(0);
         if (res.ok) {
           const n = await res.json();
           cache[id] = { ...(cache[id] || {}), views: n };
-          const vw = document.querySelector(`[data-view-id="${id}"]`);
-          if (vw) vw.textContent = `👁 ${fmtNum(n)}`;
+          applyStatsToDOM(id, cache[id]);
+          try { localStorage.setItem('paw_cache', JSON.stringify(cache)); } catch {}
         }
       } catch {}
     }
   };
-  window.addEventListener('DOMContentLoaded', () => window.pawStats.load()); window.addEventListener('load', () => window.pawStats.load()); window.pawStats.load();
+
+  // Pastikan dipanggil setelah semua kartu dirender
+  const runLoad = () => window.pawStats.load();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', runLoad);
+  } else {
+    runLoad();
+  }
+  window.addEventListener('load', runLoad);
+  setTimeout(runLoad, 800);
 })();
 </script>
 
