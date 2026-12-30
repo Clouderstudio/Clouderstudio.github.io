@@ -62,19 +62,19 @@ h2{font:600 2.1rem/1.2 Caveat,cursive;margin-top:.5rem}
 // photos: boleh 1 atau banyak. chain: id kucing lanjutan cerita.
 const CATS = [
  {id:'grey', name:'Grey', year:2020, status:'Remembered',
-  photos:['assets/cats/grey-1.webp','assets/cats/grey-2.webp','assets/cats/grey-3.webp','assets/cats/grey-video-1.mp4','assets/cats/grey-video-2.mp4'],
+  photos:['assets/cats/grey-1.webp','assets/cats/grey-2.webp','assets/cats/grey-3.webp','assets/cats/grey-video-1.mp4','assets/cats/grey-video-2.mp4','assets/cats/grey-video-3.mp4'],
   story:'Our grey kitten who grew into a playful teenager at home, so loved by the family. One day Grey was gone. I still hope someone is being kind to Grey.'},
  {id:'koren', name:'Koren', year:2024, status:'Remembered', chain:'fiica',
   photos:['assets/cats/koren-3.webp','assets/cats/koren-4.webp','assets/cats/koren-6.webp','assets/cats/koren-7.webp','assets/cats/koren-8.webp','assets/cats/koren-5.webp','assets/cats/koren-9.webp','assets/cats/koren-1.webp','assets/cats/koren-2.webp','assets/cats/koren-10.webp','assets/cats/koren-11.webp'],
   story:'The first one I met. Shy at first, then a regular visitor. Once he came in hurt near his eye, and later rested calmly for my camera. After the three were moved away, I never learned where he went.'},
  {id:'fiica', name:'Fiica', year:2024, status:'Remembered', chain:'fiico',
-  photos:['assets/cats/fiica-1.webp','assets/cats/fiica-2.webp','assets/cats/fiica-3.webp','assets/cats/fiica-4.webp','assets/cats/fiica-5.webp','assets/cats/fiica-6.webp','assets/cats/fiica-7.webp','assets/cats/fiica-8.webp','assets/cats/fiica-9.webp'],
+  photos:['assets/cats/fiica-1.webp','assets/cats/fiica-2.webp','assets/cats/fiica-3.webp','assets/cats/fiica-4.webp','assets/cats/fiica-5.webp','assets/cats/fiica-6.webp','assets/cats/fiica-7.webp','assets/cats/fiica-8.webp','assets/cats/fiica-9.webp','assets/cats/fiica-video-1.mp4'],
   story:'A tiny quiet kitten who grew to love playing chase and napping on my feet. I still wonder how she is.'},
  {id:'fiico', name:'Fiico', year:2024, status:'Photo Memory', chain:'koren',
   photos:['assets/cats/fiico-1.webp','assets/cats/fiico-2.webp','assets/cats/fiico-3.webp','assets/cats/fiico-4.webp','assets/cats/fiico-5.webp','assets/cats/fiico-6.webp','assets/cats/fiico-7.webp','assets/cats/fiico-8.webp'],
   story:'A quiet girl who looks at you for a long, long time. Later I saw her on my way home. She has a new human now.'},
  {id:'gimngue', name:'Gimngue', year:2025, status:'Remembered',
-  photos:['assets/cats/gimngue-1.webp','assets/cats/gimngue-2.webp','assets/cats/gimngue-3.webp','assets/cats/gimngue-4.webp','assets/cats/gimngue-5.webp','assets/cats/gimngue-6.webp'],
+  photos:['assets/cats/gimngue-1.webp','assets/cats/gimngue-2.webp','assets/cats/gimngue-3.webp','assets/cats/gimngue-4.webp','assets/cats/gimngue-5.webp','assets/cats/gimngue-6.webp','assets/cats/gimngue-7.webp','assets/cats/gimngue-8.webp','assets/cats/gimngue-9.webp','assets/cats/gimngue-10.webp','assets/cats/gimngue-video-1.mp4'],
   story:'A tiny orange boy given to us without his mother. Sometimes another mother cat at home nursed him, even when she was not keen. Here he sleeps soundly on my lap. I am sorry we could not care for you better.'},
  {id:'leo', name:'Leo', year:2019, status:'Remembered',
   photos:['assets/cats/leo-1.webp'],
@@ -85,8 +85,17 @@ const CATS = [
  {id:'lingling', name:'Lingling', year:2024, status:'Remembered',
   photos:['assets/cats/lingling-1.webp','assets/cats/lingling-2.webp','assets/cats/lingling-3.webp','assets/cats/lingling-4.webp','assets/cats/lingling-5.webp','assets/cats/lingling-6.webp','assets/cats/lingling-7.webp','assets/cats/lingling-8.webp','assets/cats/lingling-9.webp','assets/cats/lingling-10.webp','assets/cats/lingling-11.webp','assets/cats/lingling-12.webp','assets/cats/lingling-13.webp'],
   story:'Loving, friendly and happiest at home. She even cared for kittens that were not hers. When a bossy black cat took over the house she no longer felt at ease, and she left. One of her little ones later wandered off too.',
-  kits:[{name:'Anak Bulu Arang', note:'Charcoal grey', photo:''},
-        {name:'Anak Bulu Latte', note:'Grey, white and latte', photo:''}]}
+  kits:[{id:'arang', name:'Anak Bulu Arang', note:'Charcoal grey', photo:'assets/cats/arang-thumb.webp'},
+        {id:'latte', name:'Anak Bulu Latte', note:'Grey, white and latte', photo:'assets/cats/latte-1.webp','assets/cats/latte-video-1.mp4'}]},
+ {id:'arang', name:'Anak Bulu Arang', year:2025, status:'Remembered', chain:'lingling',
+  photos:['assets/cats/arang-video-1.mp4'],
+  story:'Lingling’s little charcoal grey one, close to me for a while. Anak bulu means little furry one.'},
+ {id:'latte', name:'Anak Bulu Latte', year:2025, status:'Remembered', chain:'lingling',
+  photos:['assets/cats/latte-1.webp','assets/cats/latte-video-1.mp4'],
+  story:'Lingling’s little one in grey, white and latte. We shared some gentle, happy time together.'},
+ {id:'oren', name:'Anak Bulu Oren', year:2021, status:'Remembered',
+  photos:['assets/cats/oren-2.webp','assets/cats/oren-1.webp','assets/cats/oren-video-1.mp4'],
+  story:'Friendly, gentle and easy to be around. This little one kept me company at the dorm and drank from a bottle I held. After a few months there was no coming back, and I never learned why.'}
 ];
 CATS.sort((a, b) => a.year - b.year);
 // ===============================================
@@ -111,9 +120,18 @@ function tree(cat) {
  for (const k of cat.kits) {
   const kid = el('div'), pic = k.photo ? Object.assign(el('img'), {src: k.photo, alt: k.name}) : el('span', '', '🐾');
   kid.append(pic, el('b', '', k.name), el('small', '', k.note)); row.append(kid);
+  if (k.id) { const b = el('button', '', 'Open card'); b.onclick = e => { e.stopPropagation(); goTo(k.id); }; kid.append(b); }
  }
  box.append(el('b', 'mom', `${cat.name}, the mother`), row);
  return box;
+}
+
+// Buka kartu kucing lain dari silsilah atau tombol Next
+function goTo(id) {
+ filter('All');
+ const t = document.getElementById(id);
+ t.classList.add('seen'); t.setFlip(true);
+ t.scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'center'});
 }
 
 function makeCard(cat) {
@@ -127,7 +145,7 @@ function makeCard(cat) {
   img.onerror = () => { img.onerror = null; img.src = blank; };
   const src = cat.photos[i], isVideo = src.endsWith('.mp4');
   img.hidden = isVideo; video.hidden = !isVideo;
-  if (isVideo) { video.src = src; video.style.objectPosition = src.includes('grey-video-2') ? '50% 0%' : '50% 50%'; if (!calm) video.play().catch(() => {}); }
+  if (isVideo) { video.src = src; if (!calm) video.play().catch(() => {}); }
   else { video.pause(); img.src = src; img.alt = `${cat.name}, photo ${i + 1}`; }
   count.textContent = `${i + 1} / ${cat.photos.length}`;
  };
@@ -157,12 +175,7 @@ function makeCard(cat) {
  const friend = CATS.find(c => c.id === cat.chain);
  if (friend) {
   const next = el('button', '', `Next: ${friend.name}’s story`);
-  next.onclick = e => {
-   e.stopPropagation(); filter('All');
-   const t = document.getElementById(friend.id);
-   t.classList.add('seen'); t.setFlip(true);
-   t.scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'center'});
-  };
+  next.onclick = e => { e.stopPropagation(); goTo(friend.id); };
   back.append(next);
  }
  back.append(close);
