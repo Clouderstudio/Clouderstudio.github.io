@@ -166,8 +166,8 @@ function makeCard(cat) {
  const read = el('button', '', 'Read the story');
  front.append(photo, el('h2', '', cat.name), el('p', '', String(cat.year)), read);
 
- const love = el('button', '', '🐾 Send a paw');
- love.onclick = e => { e.stopPropagation(); const r = love.getBoundingClientRect(); paws(r.left + r.width / 2, r.top); };
+ const love = el('button', '', '🐾 Send a paw'); love.dataset.pawId = cat.id;
+ love.onclick = e => { e.stopPropagation(); const r = love.getBoundingClientRect(); paws(r.left + r.width / 2, r.top); if (window.pawStats) window.pawStats.sendPaw(cat.id, love); };
  const close = el('button', '', 'See photos');
  back.append(el('span', 'badge', cat.status), el('h2', '', cat.name), el('p', '', cat.story));
  if (cat.kits) back.append(tree(cat));
@@ -180,7 +180,7 @@ function makeCard(cat) {
  }
  back.append(close);
 
- card.setFlip = on => { card.classList.toggle('flip', on); front.inert = on; back.inert = !on; };
+ card.setFlip = on => { card.classList.toggle('flip', on); front.inert = on; back.inert = !on; if (on && window.pawStats) window.pawStats.addView(cat.id); };
  card.setFlip(false);
  inner.onclick = () => { if (swiped) { swiped = false; return; } card.setFlip(!card.classList.contains('flip')); };
  // miring 3D mengikuti mouse
@@ -228,6 +228,72 @@ function draw(t) {
 }
 addEventListener('resize', () => { size(); if (calm) draw(0); });
 size(); draw(0);
+</script>
+
+<script>
+(() => {
+  const SUPABASE_URL = 'https://mcdxjhwrokuibnzaclcs.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_bnIBV1EH-OrcermQ2xuNEw_QbwrPEA8';
+  const headers = {
+    'Content-Type': 'application/json',
+    'apikey': SUPABASE_KEY,
+    'Authorization': 'Bearer ' + SUPABASE_KEY
+  };
+
+  const cache = {};
+  window.pawStats = {
+    get: (id) => cache[id] || { paws: 0, views: 0 },
+    async load() {
+      try {
+        const res = await fetch(SUPABASE_URL + '/rest/v1/cat_stats?select=cat_id,paws,views', { headers });
+        if (!res.ok) return;
+        const rows = await res.json();
+        rows.forEach(r => {
+          cache[r.cat_id] = r;
+          const btn = document.querySelector(`[data-paw-id="${r.cat_id}"]`);
+          if (btn) btn.textContent = `🐾 ${r.paws > 0 ? r.paws : 'Send a paw'}`;
+          const vw = document.querySelector(`[data-view-id="${r.cat_id}"]`);
+          if (vw && r.views > 0) vw.textContent = ` · ${r.views} views`;
+        });
+      } catch {}
+    },
+    async sendPaw(id, btn) {
+      const cur = (cache[id]?.paws || 0) + 1;
+      cache[id] = { ...(cache[id] || {}), paws: cur };
+      if (btn) {
+        btn.textContent = `🐾 ${cur}`;
+        btn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 240, easing: 'ease-out' });
+      }
+      try {
+        const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/increment_paw', {
+          method: 'POST', headers, body: JSON.stringify({ target_cat: id })
+        });
+        if (res.ok) {
+          const n = await res.json();
+          cache[id].paws = n;
+          if (btn) btn.textContent = `🐾 ${n}`;
+        }
+      } catch {}
+    },
+    async addView(id) {
+      const k = 'viewed_' + id;
+      if (sessionStorage.getItem(k)) return;
+      sessionStorage.setItem(k, '1');
+      try {
+        const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/increment_view', {
+          method: 'POST', headers, body: JSON.stringify({ target_cat: id })
+        });
+        if (res.ok) {
+          const n = await res.json();
+          cache[id] = { ...(cache[id] || {}), views: n };
+          const vw = document.querySelector(`[data-view-id="${id}"]`);
+          if (vw) vw.textContent = ` · ${n} views`;
+        }
+      } catch {}
+    }
+  };
+  setTimeout(() => window.pawStats.load(), 150);
+})();
 </script>
 </body>
 </html>
