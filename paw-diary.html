@@ -239,7 +239,7 @@ function makeCard(cat) {
  inner.append(front, back); const tape = el('div', 'card-tape', '🐾 0');
 tape.dataset.tapeId = cat.id;
 if (localStorage.getItem('pawed_' + cat.id)) tape.classList.add('sent');
-const vwBadge = el('span', 'card-views', '');
+const vwBadge = el('span', 'card-views', '👁 0');
 vwBadge.dataset.viewId = cat.id;
 front.append(vwBadge);
 card.append(inner, tape); seen.observe(card);
@@ -317,7 +317,7 @@ size(); draw(0);
           const btn = document.querySelector(`[data-paw-id="${r.cat_id}"]`);
           if (btn) btn.textContent = locked ? `🐾 Sent (${fmtNum(r.paws)})` : `🐾 Send a paw`;
           const vw = document.querySelector(`[data-view-id="${r.cat_id}"]`);
-          if (vw && r.views > 0) vw.textContent = `👁 ${fmtNum(r.views)}`;
+          if (vw) vw.textContent = `👁 ${fmtNum(r.views || 0)}`;
         });
       } catch {}
     },
@@ -367,7 +367,7 @@ size(); draw(0);
       } catch {}
     }
   };
-  setTimeout(() => window.pawStats.load(), 150);
+  window.addEventListener('DOMContentLoaded', () => window.pawStats.load()); window.addEventListener('load', () => window.pawStats.load()); window.pawStats.load();
 })();
 </script>
 
