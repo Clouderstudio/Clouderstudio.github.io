@@ -279,6 +279,12 @@ size(); draw(0);
     'Authorization': 'Bearer ' + SUPABASE_KEY
   };
 
+  const fmtNum = n => {
+    n = Number(n) || 0;
+    if (n >= 1000000) return (n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1).replace(/\.0$/, '') + 'M';
+    if (n >= 1000) return (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1).replace(/\.0$/, '') + 'k';
+    return String(n);
+  };
   const cache = {};
   window.pawStats = {
     get: (id) => cache[id] || { paws: 0, views: 0 },
@@ -292,13 +298,13 @@ size(); draw(0);
           const locked = localStorage.getItem('pawed_' + r.cat_id);
           const tape = document.querySelector(`[data-tape-id="${r.cat_id}"]`);
           if (tape) {
-            tape.textContent = `🐾 ${r.paws || 0}`;
+            tape.textContent = `🐾 ${fmtNum(r.paws)}`;
             if (locked) tape.classList.add('sent');
           }
           const btn = document.querySelector(`[data-paw-id="${r.cat_id}"]`);
-          if (btn) btn.textContent = locked ? `🐾 Sent (${r.paws || 0})` : `🐾 Send a paw`;
+          if (btn) btn.textContent = locked ? `🐾 Sent (${fmtNum(r.paws)})` : `🐾 Send a paw`;
           const vw = document.querySelector(`[data-view-id="${r.cat_id}"]`);
-          if (vw && r.views > 0) vw.textContent = `👁 ${r.views}`;
+          if (vw && r.views > 0) vw.textContent = `👁 ${fmtNum(r.views)}`;
         });
       } catch {}
     },
@@ -310,7 +316,7 @@ size(); draw(0);
       cache[id] = { ...(cache[id] || {}), paws: cur };
       const tape = document.querySelector(`[data-tape-id="${id}"]`);
       if (tape) {
-        tape.textContent = `🐾 ${cur}`;
+        tape.textContent = `🐾 ${fmtNum(cur)}`;
         tape.classList.add('sent');
         tape.animate([
           { transform: 'rotate(7deg) scale(1)' },
@@ -318,7 +324,7 @@ size(); draw(0);
           { transform: 'rotate(7deg) scale(1)' }
         ], { duration: 260, easing: 'ease-out' });
       }
-      if (btn) btn.textContent = `🐾 Sent (${cur})`;
+      if (btn) btn.textContent = `🐾 Sent (${fmtNum(cur)})`;
       try {
         const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/increment_paw', {
           method: 'POST', headers, body: JSON.stringify({ target_cat: id })
@@ -326,8 +332,8 @@ size(); draw(0);
         if (res.ok) {
           const n = await res.json();
           cache[id].paws = n;
-          if (tape) tape.textContent = `🐾 ${n}`;
-          if (btn) btn.textContent = `🐾 Sent (${n})`;
+          if (tape) tape.textContent = `🐾 ${fmtNum(n)}`;
+          if (btn) btn.textContent = `🐾 Sent (${fmtNum(n)})`;
         }
       } catch {}
     },
@@ -343,7 +349,7 @@ size(); draw(0);
           const n = await res.json();
           cache[id] = { ...(cache[id] || {}), views: n };
           const vw = document.querySelector(`[data-view-id="${id}"]`);
-          if (vw) vw.textContent = `👁 ${n}`;
+          if (vw) vw.textContent = `👁 ${fmtNum(n)}`;
         }
       } catch {}
     }
