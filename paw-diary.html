@@ -127,7 +127,7 @@ function makeCard(cat) {
   img.onerror = () => { img.onerror = null; img.src = blank; };
   const src = cat.photos[i], isVideo = src.endsWith('.mp4');
   img.hidden = isVideo; video.hidden = !isVideo;
-  if (isVideo) { video.src = src; video.style.objectPosition = src.includes('grey-video-2') ? '50% 15%' : '50% 50%'; if (!calm) video.play().catch(() => {}); }
+  if (isVideo) { video.src = src; video.style.objectPosition = src.includes('grey-video-2') ? '50% 0%' : '50% 50%'; if (!calm) video.play().catch(() => {}); }
   else { video.pause(); img.src = src; img.alt = `${cat.name}, photo ${i + 1}`; }
   count.textContent = `${i + 1} / ${cat.photos.length}`;
  };
