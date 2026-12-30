@@ -210,18 +210,25 @@ function makeCard(cat) {
  }
  back.append(head, story, actions);
 
- // Auto-slide idle random (1 -> 2 -> 3 -> balik ke 1)
+ // Auto-slide pembuka saja (1 -> 2 -> 3 lalu berhenti; langsung stop saat pengunjung interaksi)
   if (cat.photos && cat.photos.filter(Boolean).length > 1) {
-    let slidePaused = false;
+    let slidePaused = false, userInteracted = false, slideCount = 0;
+    const maxSlides = Math.min(2, cat.photos.length - 1);
+    const stopAuto = () => { userInteracted = true; };
     card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') slidePaused = true; });
     card.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') slidePaused = false; });
+    photo.addEventListener('pointerdown', stopAuto, { once: true });
+    photo.querySelectorAll('button').forEach(btn => btn.addEventListener('click', stopAuto, { once: true }));
     const idleStep = () => {
+      if (userInteracted || slideCount >= maxSlides) return;
       if (!slidePaused && !card.classList.contains('flip') && !card.hidden) {
-        try { go(1); } catch {}
+        try { go(1); slideCount++; } catch {}
       }
-      setTimeout(idleStep, 10000 + Math.random() * 5000);
+      if (slideCount < maxSlides) {
+        setTimeout(idleStep, 8000 + Math.random() * 4000);
+      }
     };
-    setTimeout(idleStep, 5000 + Math.random() * 4000);
+    setTimeout(idleStep, 6000 + Math.random() * 4000);
   }
   card.setFlip = on => { card.classList.toggle('flip', on); front.inert = on; back.inert = !on; if (on && window.pawStats) window.pawStats.addView(cat.id); };
  card.setFlip(false);
