@@ -222,9 +222,9 @@ function makeCard(cat) {
       if (!slidePaused && !card.classList.contains('flip') && !card.hidden) {
         try { go(1); } catch {}
       }
-      setTimeout(idleStep, 3500 + Math.random() * 2500);
+      setTimeout(idleStep, 7000 + Math.random() * 4000);
     };
-    setTimeout(idleStep, 1500 + Math.random() * 2000);
+    setTimeout(idleStep, 4000 + Math.random() * 3000);
   }
   card.setFlip = on => { card.classList.toggle('flip', on); front.inert = on; back.inert = !on; if (on && window.pawStats) window.pawStats.addView(cat.id); };
  card.setFlip(false);
