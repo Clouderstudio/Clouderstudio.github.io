@@ -213,7 +213,20 @@ function makeCard(cat) {
  }
  back.append(close);
 
- card.setFlip = on => { card.classList.toggle('flip', on); front.inert = on; back.inert = !on; if (on && window.pawStats) window.pawStats.addView(cat.id); };
+ // Auto-slide idle random (1 -> 2 -> 3 -> balik ke 1)
+  if (cat.photos && cat.photos.filter(Boolean).length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let slidePaused = false;
+    card.addEventListener('pointerenter', () => { slidePaused = true; });
+    card.addEventListener('pointerleave', () => { slidePaused = false; });
+    const idleStep = () => {
+      if (!slidePaused && !card.classList.contains('flip') && !card.hidden) {
+        try { go(1); } catch {}
+      }
+      setTimeout(idleStep, 4500 + Math.random() * 3000);
+    };
+    setTimeout(idleStep, 2000 + Math.random() * 3500);
+  }
+  card.setFlip = on => { card.classList.toggle('flip', on); front.inert = on; back.inert = !on; if (on && window.pawStats) window.pawStats.addView(cat.id); };
  card.setFlip(false);
  inner.onclick = () => { if (swiped) { swiped = false; return; } card.setFlip(!card.classList.contains('flip')); };
  // miring 3D mengikuti mouse
