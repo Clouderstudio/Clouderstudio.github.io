@@ -103,6 +103,19 @@ html:has(.sheet[open]){overflow:hidden}
 /* Ruang untuk ekor huruf tulisan tangan (y, g) agar tidak terpotong */
 .face h2{line-height:1.45;padding:0 .2em .08em}
 .head h2{padding-left:0}
+/* Stiker art melayang dan bingkai besarnya */
+.art-pin{position:absolute;top:-14px;left:-8px;z-index:6;width:58px;height:58px;padding:0;border:3px solid var(--paper);border-radius:50%;background:var(--plum) center/cover;color:var(--amber);font:600 1.5rem Caveat,cursive;box-shadow:0 6px 14px #0007;animation:bob 2.4s ease-in-out 3}
+@keyframes bob{50%{translate:0 -6px}}
+.art-view{width:min(92vw,460px);margin:auto;padding:.8rem .8rem 1rem;border:0;border-radius:8px;background:var(--paper);color:var(--ink);text-align:center}
+.art-view::backdrop{background:#0d0a19d9}
+.art-view[open]{animation:show .3s}
+.art-view img,.art-soon{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:var(--plum)}
+.art-view img[hidden],.art-soon[hidden]{display:none}
+.art-soon{display:grid;place-items:center;color:var(--paper);font:600 2.2rem Caveat,cursive}
+.art-view h2{margin:.4rem 0 .6rem}
+.art-view button{color:var(--ink)}
+.art-view :focus-visible{outline-color:var(--ink)}
+.donate{display:inline-flex;align-items:center;min-height:44px;margin-top:.6rem;padding:.4rem 1.2rem;border-radius:99px;background:var(--amber);color:var(--ink);font-weight:600;text-decoration:none}
 </style>
 </head>
 <body>
@@ -225,6 +238,25 @@ function goTo(id) {
  t.scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'center'});
 }
 
+// ===== VERSI ART: isi satu per satu, contoh  grey:'assets/cats/art/grey.webp' =====
+const ART = {};
+// Link donasi: isi alamat halamanmu kalau sudah ada. Kosong = tombol tidak tampil.
+const DONATE_URL = '';
+
+const artView = el('dialog', 'art-view'), artImg = el('img'), artSoon = el('div', 'art-soon', 'Coming soon'), artName = el('h2'), artClose = el('button', '', 'Close');
+artView.append(artImg, artSoon, artName, artClose); document.body.append(artView);
+artClose.onclick = () => artView.close();
+artView.onclick = e => { if (e.target === artView) artView.close(); };
+function showArt(cat) {
+ const src = ART[cat.id];
+ artImg.hidden = !src; artSoon.hidden = !!src;
+ if (src) { artImg.src = src; artImg.alt = `Painting of ${cat.name}`; }
+ artName.textContent = cat.name;
+ artView.setAttribute('aria-label', `${cat.name}, art version`);
+ artView.showModal();
+}
+if (DONATE_URL) $('header').append(Object.assign(el('a', 'donate', 'Support my cat art'), {href: DONATE_URL, target: '_blank', rel: 'noopener noreferrer'}));
+
 function makeCard(cat) {
  const card = el('article', 'card'), inner = el('div', 'inner'), front = el('div', 'face'), back = el('div', 'face back-face');
  card.id = cat.id;
@@ -330,7 +362,11 @@ if (localStorage.getItem('pawed_' + cat.id)) tape.classList.add('sent');
 const vwBadge = el('span', 'card-views', '👁 0');
 vwBadge.dataset.viewId = cat.id;
 front.append(vwBadge);
-card.append(inner, tape); seen.observe(card);
+const pin = el('button', 'art-pin', ART[cat.id] ? '' : 'Art');
+if (ART[cat.id]) pin.style.backgroundImage = `url("${ART[cat.id]}")`;
+pin.setAttribute('aria-label', `Art version of ${cat.name}`);
+pin.onclick = () => showArt(cat);
+card.append(inner, tape, pin); seen.observe(card);
  return card;
 }
 
