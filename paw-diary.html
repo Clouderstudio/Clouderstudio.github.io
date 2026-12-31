@@ -116,6 +116,19 @@ html:has(.sheet[open]){overflow:hidden}
 .art-view button{color:var(--ink)}
 .art-view :focus-visible{outline-color:var(--ink)}
 .donate{display:inline-flex;align-items:center;min-height:44px;margin-top:.6rem;padding:.4rem 1.2rem;border-radius:99px;background:var(--amber);color:var(--ink);font-weight:600;text-decoration:none}
+/* Balasan saat disentuh */
+button,.back,.donate{transition:scale .18s cubic-bezier(.3,1.8,.5,1),background-color .2s}
+button:active,.back:active,.donate:active{scale:.92;transition-duration:.06s}
+@media(hover:none){
+.card{transition:opacity .7s,translate .35s,rotate .25s}
+.card.seen:active{rotate:0deg}
+.card .inner:active{scale:.97}
+}
+/* Skeleton bersiluet telinga kucing, lalu foto muncul */
+.photo.loading{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M20 62V18l22 19h16l22-19v44c0 30-60 30-60 0z' fill='%23fff' opacity='.12'/%3E%3C/svg%3E") center/48% no-repeat,linear-gradient(100deg,#382d63 30%,#54478a 50%,#382d63 70%) 0 0/250% 100%}
+.photo.loading img{opacity:0;animation:none}
+@keyframes shimmer{from{background-position:center,100% 0}to{background-position:center,-50% 0}}
+@media(prefers-reduced-motion:reduce){button:active,.back:active,.donate:active{scale:1}.card.seen:nth-child(odd):active{rotate:-1.5deg}.card.seen:nth-child(even):active{rotate:1.5deg}}
 </style>
 </head>
 <body>
@@ -194,7 +207,16 @@ const small = matchMedia('(max-width: 700px)');
 const sheet = el('dialog', 'sheet'), grip = el('div', 'grip');
 let openCard = null, dragY = null;
 sheet.append(grip); document.body.append(sheet);
-const closeSheet = () => openCard && openCard.setFlip(false);
+let closing = false;
+// Lembar meluncur turun dulu, baru isinya dikembalikan ke kartu
+const closeSheet = () => {
+ const c = openCard;
+ if (!c || closing) return;
+ if (calm) return c.setFlip(false);
+ closing = true;
+ const slide = sheet.animate([{translate: sheet.style.translate || '0 0'}, {translate: '0 100%'}], {duration: 240, easing: 'ease-in', fill: 'forwards'});
+ slide.onfinish = () => { c.setFlip(false); slide.cancel(); sheet.style.translate = ''; closing = false; };
+};
 sheet.addEventListener('cancel', e => { e.preventDefault(); closeSheet(); });
 sheet.onclick = e => { if (e.target === sheet) closeSheet(); };
 small.addEventListener('change', closeSheet);
@@ -206,8 +228,8 @@ sheet.onpointermove = e => { if (dragY !== null) sheet.style.translate = `0 ${Ma
 sheet.onpointerup = sheet.onpointercancel = e => {
  if (dragY === null) return;
  const far = e.type === 'pointerup' && e.clientY - dragY > 90;
- dragY = null; sheet.style.translate = '';
- if (far) closeSheet();
+ dragY = null;
+ if (far) closeSheet(); else sheet.style.translate = '';
 };
 
 function paws(x, y) {
@@ -297,7 +319,7 @@ function makeCard(cat) {
  if (localStorage.getItem('pawed_' + cat.id)) love.classList.add('sent');
  love.onclick = e => { e.stopPropagation(); const r = love.getBoundingClientRect(); paws(r.left + r.width / 2, r.top); if (window.pawStats) window.pawStats.sendPaw(cat.id, love); love.classList.add('sent'); };
  const close = el('button', '', 'See photos');
- close.onclick = e => { e.stopPropagation(); card.setFlip(false); };
+ close.onclick = e => { e.stopPropagation(); openCard === card ? closeSheet() : card.setFlip(false); };
  // Belakang kartu: judul tetap, cerita bergulir, tombol tetap di bawah
  const head = el('div', 'head'), story = el('div', 'story'), actions = el('div', 'actions');
  head.append(el('h2', '', cat.name), el('span', 'badge', cat.status));
@@ -486,11 +508,9 @@ size(); draw(0);
       applyStatsToDOM(id, cache[id]);
       const tape = document.querySelector(`[data-tape-id="${id}"]`);
       if (tape) {
-        tape.animate([
-          { transform: 'rotate(7deg) scale(1)' },
-          { transform: 'rotate(4deg) scale(1.2)' },
-          { transform: 'rotate(7deg) scale(1)' }
-        ], { duration: 260, easing: 'ease-out' });
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) tape.animate(
+          [7, -8, 16, 0, 11, 7].map((deg, i) => ({ transform: `rotate(${deg}deg) scale(${[1, 1.3, 1.22, 1.12, 1.05, 1][i]})` })),
+          { duration: 650, easing: 'ease-out' });
       }
       try {
         const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/increment_paw', {
