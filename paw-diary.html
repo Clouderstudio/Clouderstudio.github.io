@@ -186,6 +186,37 @@ button:active,.back:active,.donate:active{scale:.92;transition-duration:.06s}
 .stamp img{width:100%;height:100%;object-fit:cover}
 .postmark{position:absolute;left:-34px;bottom:-6px;width:52px;height:52px;display:grid;place-items:center;border:2px solid #1c1630a6;border-radius:50%;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px #1c163073;color:#1c1630d9;font-size:.75rem;font-weight:700;rotate:-12deg;pointer-events:none}
 .sheet .story>p{background:repeating-linear-gradient(transparent 0 calc(1.75em - 1px),#1c16301f 0 1.75em);line-height:1.75}
+/* Kotak paket pembuka */
+body{overflow-x:clip}
+html:has(.parcel[open]){overflow:hidden}
+.parcel{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:1rem;border:0;background:#1c1630f7;color:var(--ink);overflow:hidden}
+.parcel[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem}
+.parcel::backdrop{background:#1c1630}
+.box{position:relative;flex:none;width:min(78vw,320px,52dvh);aspect-ratio:3/4;padding:0;border:0;border-radius:10px;background:#7d5a34;color:var(--ink);box-shadow:0 18px 40px #0009}
+.parcel .box:active{scale:.98}
+/* Buku di dalam kotak */
+.book{position:absolute;inset:8% 11%;display:grid;place-content:center;gap:.3rem;border-radius:6px 12px 12px 6px;background:linear-gradient(90deg,#241b45 0 9%,#382d63 9%);color:var(--paper);font:400 1.5rem/1.25 'Young Serif',Georgia,serif;box-shadow:0 8px 16px #0008,inset -6px 0 0 #f3ead8}
+.book small{font:600 .75rem Figtree,system-ui,sans-serif;color:var(--amber);letter-spacing:.15em}
+.book:after{content:"🐾";position:absolute;left:0;right:0;bottom:12%;border-top:3px dashed var(--amber);padding-top:.5rem;font-size:1.3rem}
+/* Dua penutup kotak */
+.flap{position:absolute;left:0;right:0;height:50%;background:linear-gradient(160deg,#f3b94f,#dc9427);transition:transform .6s cubic-bezier(.6,0,.3,1),opacity .6s}
+.flap.a{top:0;border-radius:10px 10px 0 0;border-bottom:2px dashed #1c163066}
+.flap.b{bottom:0;border-radius:0 0 10px 10px}
+.flap span{position:absolute;padding:.2rem .6rem;font-weight:600;font-size:.8rem;letter-spacing:.08em;white-space:nowrap}
+.tag{top:9%;left:8%;border:2px solid var(--ink);font:400 1.1rem 'Young Serif',Georgia,serif!important;letter-spacing:.18em!important;rotate:-4deg}
+.air{bottom:16%;right:7%;background:#34587a;color:#fff;rotate:-6deg}
+.label{top:16%;left:8%;background:var(--paper);text-align:left;line-height:1.5}
+.care{bottom:10%;right:7%;background:#b5483a;color:#fff;rotate:5deg}
+.box.opened .a{transform:translateY(-105%);opacity:0}
+.box.opened .b{transform:translateY(105%);opacity:0}
+.parcel p{color:var(--paper);font-weight:600}
+.box.opened~*{visibility:hidden}
+@media(max-height:480px){.flap span{font-size:.56rem;letter-spacing:0}.flap .tag{font-size:.75rem!important;letter-spacing:.1em!important}}
+.parcel .skip{color:var(--paper)}
+.parcel.leaving{opacity:0;transition:opacity .35s}
+/* Surat masuk sebagai kelanjutan putaran kartu */
+.sheet.turned[open]{animation:turn .3s ease-out}
+@keyframes turn{from{transform:perspective(1200px) rotateY(-90deg)}}
 </style>
 </head>
 <body>
@@ -302,6 +333,7 @@ const closeSheet = () => {
  const slide = sheet.animate(small.matches ? [{translate: sheet.style.translate || '0 0'}, {translate: '0 100%'}] : [{opacity: 1, scale: 1}, {opacity: 0, scale: .96}], {duration: 240, easing: 'ease-in', fill: 'forwards'});
  slide.onfinish = () => { c.setFlip(false); slide.cancel(); sheet.style.translate = ''; closing = false; };
 };
+sheet.addEventListener('close', () => { if (!sheet.open) sheet.classList.remove('turned'); });
 sheet.addEventListener('cancel', e => { e.preventDefault(); closeSheet(); });
 sheet.onclick = e => { if (e.target === sheet) closeSheet(); };
 small.addEventListener('change', closeSheet);
@@ -339,7 +371,7 @@ function tree(cat) {
 
 // Buka kartu kucing lain dari silsilah atau tombol Next
 function goTo(id) {
- filter('All');
+ filter('All'); shownYear = 'All';
  const t = document.getElementById(id);
  t.classList.add('seen'); t.setFlip(true);
  t.scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'center'});
@@ -467,7 +499,20 @@ function makeCard(cat) {
   if (on && window.pawStats) window.pawStats.addView(cat.id);
  };
  card.setFlip(false);
- inner.onclick = () => { if (swiped) { swiped = false; return; } card.setFlip(!card.classList.contains('flip')); };
+ // Kartu berputar setengah, lalu surat melanjutkan putarannya
+ let turning = false;
+ inner.onclick = () => {
+  if (swiped) { swiped = false; return; }
+  if (card.classList.contains('flip')) return card.setFlip(false);
+  if (calm) return card.setFlip(true);
+  if (turning) return;
+  turning = true;
+  inner.animate([{transform: 'rotateY(0deg)'}, {transform: 'rotateY(90deg)'}], {duration: 220, easing: 'ease-in'}).onfinish = () => {
+   turning = false;
+   if (card.hidden || sheet.open) return;
+   sheet.classList.add('turned'); card.setFlip(true);
+  };
+ };
  // miring 3D mengikuti mouse
  card.onpointermove = e => {
   if (e.pointerType !== 'mouse' || calm) return;
@@ -504,9 +549,17 @@ function filter(year) {
  document.querySelectorAll('.year').forEach(h => h.hidden = year !== 'All' && Number(h.dataset.year) !== year);
  document.querySelectorAll('#years button').forEach(b => { const on = b.textContent === String(year); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
 }
+// Halaman bergeser sesuai arah tahun yang dipilih
+let shownYear = 'All';
+function turnPage(from, to) {
+ shownYear = to;
+ if (calm || from === to) return;
+ const dir = to === 'All' || (from !== 'All' && to < from) ? -1 : 1;
+ $('#list').animate([{opacity: 0, transform: `translateX(${dir * 48}px)`}, {opacity: 1, transform: 'none'}], {duration: 320, easing: 'ease-out'});
+}
 const first = Math.min(2020, ...CATS.map(c => c.year));
 ['All', ...Array.from({length: 2026 - first + 1}, (_, i) => first + i)].forEach(y => {
- const b = el('button', y !== 'All' && !CATS.some(c => c.year === y) ? 'empty' : '', String(y)); b.onclick = () => { filter(y); $('#list').scrollIntoView({behavior: calm ? 'auto' : 'smooth'}); }; $('#years').append(b);
+ const b = el('button', y !== 'All' && !CATS.some(c => c.year === y) ? 'empty' : '', String(y)); b.onclick = () => { const from = shownYear; filter(y); turnPage(from, y); $('#list').scrollIntoView({behavior: calm ? 'auto' : 'smooth'}); }; $('#years').append(b);
 });
 filter('All');
 
@@ -535,6 +588,29 @@ up.setAttribute('aria-label', 'Back to top'); up.hidden = true;
 up.onclick = () => scrollTo({top: 0, behavior: calm ? 'auto' : 'smooth'});
 document.body.append(up);
 new IntersectionObserver(([e]) => up.hidden = e.isIntersecting).observe($('header'));
+
+// Kotak paket pembuka: sekali per kunjungan, dilewati jika animasi dikurangi
+(() => {
+ try { if (calm || sessionStorage.getItem('unboxed')) return; } catch { return; }
+ const parcel = el('dialog', 'parcel'), box = el('button', 'box'), skip = el('button', 'skip', 'Skip');
+ parcel.setAttribute('aria-label', 'Open the memory box');
+ box.setAttribute('aria-label', 'Open the memory box');
+ box.innerHTML = '<span class="book">Cats I’ve Met<small>2017 – 2026</small></span>'
+  + '<span class="flap a"><span class="tag">MEMORY</span><span class="air">PAW POST 🐾</span></span>'
+  + '<span class="flap b"><span class="label">From: Clouderstudio<br>To: anyone who loves cats</span><span class="care">HANDLE WITH LOVE</span></span>';
+ parcel.append(box, el('p', '', 'Tap the box to open'), skip);
+ document.body.append(parcel);
+ const done = () => { try { sessionStorage.setItem('unboxed', '1'); } catch {} parcel.close(); parcel.remove(); };
+ box.onclick = () => {
+  if (box.classList.contains('opened')) return;
+  box.classList.add('opened');
+  setTimeout(() => parcel.classList.add('leaving'), 1100);
+  setTimeout(done, 1500);
+ };
+ skip.onclick = done;
+ parcel.addEventListener('cancel', e => { e.preventDefault(); done(); });
+ parcel.showModal(); box.focus();
+})();
 
 // Partikel cahaya hangat
 const cv = $('#dust'), ctx = cv.getContext('2d');
