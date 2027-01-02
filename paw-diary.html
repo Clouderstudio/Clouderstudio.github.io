@@ -160,6 +160,32 @@ button:active,.back:active,.donate:active{scale:.92;transition-duration:.06s}
 .grip{display:none}
 }
 @keyframes letter{from{opacity:0;translate:0 24px;scale:.96}}
+/* Kotak Memory: kartu kraft berisi intro dan peta paw */
+.memory{position:relative;max-width:660px;margin:1.8rem auto .4rem;padding:1.9rem 1.2rem 1.1rem;background:linear-gradient(160deg,#d9bc8d,#c7a373);color:var(--ink);border-radius:6px;box-shadow:0 2px 3px #0005,0 14px 30px #0006;text-align:center}
+.memory h2{position:absolute;top:-15px;left:16px;font:400 1.05rem/1.4 'Young Serif',Georgia,serif;letter-spacing:.18em;text-transform:uppercase;padding:.1rem .7rem;background:var(--paper);border:2px solid var(--ink);rotate:-3deg}
+.memory .intro{font:400 1.08rem/1.75 'Young Serif',Georgia,serif;max-width:34em;margin:0 auto;text-wrap:pretty}
+.memory .tally{margin-top:.8rem;font-size:.85rem;font-weight:600;font-variant-numeric:tabular-nums}
+.memory summary{display:inline-flex;align-items:center;min-height:44px;margin-top:.7rem;padding:.3rem 1.1rem;border:2px solid var(--ink);border-radius:99px;font-size:.9rem;font-weight:600;cursor:pointer;list-style:none}
+.memory summary::-webkit-details-marker{display:none}
+.memory details[open] summary{background:var(--ink);color:var(--paper)}
+.memory :focus-visible{outline-color:var(--ink)}
+.map{margin-top:.8rem;background:var(--paper);border-radius:4px;padding:.2rem .7rem;text-align:left}
+.map>div{display:flex;gap:.6rem;align-items:flex-start;padding:.35rem 0}
+.map>div+div{border-top:1px dashed #1c163033}
+.map b{flex:none;width:3em;line-height:44px;font-size:.85rem;font-variant-numeric:tabular-nums}
+.map span{display:flex;flex-wrap:wrap;gap:.35rem;min-width:0}
+.map button{color:var(--ink);border-color:#b8740a;font-size:.8rem;padding:.2rem .7rem}
+.map i{font-style:normal;color:var(--soft);font-size:.8rem;line-height:44px}
+/* Surat bergaya kartu pos */
+.sheet .head{align-items:flex-start;border-bottom:0;padding-bottom:.7rem;background:repeating-linear-gradient(115deg,#b5483a 0 10px,transparent 10px 16px,#34587a 16px 26px,transparent 26px 32px) bottom/100% 5px no-repeat}
+.from{min-width:0;flex:1;text-align:left}
+.from small{display:block;font:400 .8rem 'Young Serif',Georgia,serif;letter-spacing:.3em;color:#8a4a2f}
+.from .badge{display:inline-block}
+.post{position:relative;flex:none;margin-right:.2rem}
+.stamp{display:grid;place-items:center;width:64px;height:76px;padding:5px;background:#fffaf0;border:3px dotted #d9c9a6;box-shadow:0 2px 5px #0004;rotate:3deg;font-size:1.8rem}
+.stamp img{width:100%;height:100%;object-fit:cover}
+.postmark{position:absolute;left:-34px;bottom:-6px;width:52px;height:52px;display:grid;place-items:center;border:2px solid #1c1630a6;border-radius:50%;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px #1c163073;color:#1c1630d9;font-size:.75rem;font-weight:700;rotate:-12deg;pointer-events:none}
+.sheet .story>p{background:repeating-linear-gradient(transparent 0 calc(1.75em - 1px),#1c16301f 0 1.75em);line-height:1.75}
 </style>
 </head>
 <body>
@@ -169,6 +195,12 @@ button:active,.back:active,.donate:active{scale:.92;transition-duration:.06s}
  <h1>Cats I’ve Met</h1>
  <p>Paw Diary, 2017 to 2026</p>
 </header>
+<section class="memory" aria-labelledby="memoryTitle">
+ <h2 id="memoryTitle">Memory</h2>
+ <p class="intro">Some left without a single photo, and some went far too soon. I know I couldn’t help them all, but every small moment we shared and every story here is my way of keeping their memory alive, proof that they were seen, cared for, and remembered.</p>
+ <p class="tally" id="tally"></p>
+ <details id="pawMap"><summary>🐾 Paw map</summary><div class="map"></div></details>
+</section>
 <nav id="years" aria-label="Filter by year"></nav>
 <main id="list"></main>
 
@@ -380,7 +412,13 @@ function makeCard(cat) {
  close.onclick = e => { e.stopPropagation(); openCard === card ? closeSheet() : card.setFlip(false); };
  // Belakang kartu: judul tetap, cerita bergulir, tombol tetap di bawah
  const head = el('div', 'head'), story = el('div', 'story'), actions = el('div', 'actions');
- head.append(el('h2', '', cat.name), el('span', 'badge', cat.status));
+ const from = el('div', 'from'), post = el('div', 'post'), stamp = el('div', 'stamp', '🐾');
+ from.append(el('small', '', 'POST CARD'), el('h2', '', cat.name), el('span', 'badge', cat.status));
+ post.append(stamp, el('span', 'postmark', String(cat.year)));
+ head.append(from, post);
+ // Foto prangko baru dimuat saat surat dibuka
+ const stampSrc = cat.photos.find(p => !p.endsWith('.mp4'));
+ const fillStamp = () => { if (stampSrc && !stamp.firstElementChild) stamp.replaceChildren(Object.assign(el('img'), {src: stampSrc, alt: '', draggable: false})); };
  story.tabIndex = 0; story.setAttribute('role', 'region'); story.setAttribute('aria-label', `${cat.name}'s story`);
  story.append(el('p', '', cat.story));
  if (cat.kits) story.append(tree(cat));
@@ -418,6 +456,7 @@ function makeCard(cat) {
   if (asSheet && openCard && openCard !== card) openCard.setFlip(false);
   card.classList.toggle('flip', on);
   if (asSheet) {
+   fillStamp();
    card.classList.add('sheeted'); front.inert = back.inert = false;
    sheet.append(back); sheet.setAttribute('aria-label', `${cat.name}'s story`);
    openCard = card; fillLetter(card); if (!sheet.open) sheet.showModal();
@@ -470,6 +509,25 @@ const first = Math.min(2020, ...CATS.map(c => c.year));
  const b = el('button', y !== 'All' && !CATS.some(c => c.year === y) ? 'empty' : '', String(y)); b.onclick = () => { filter(y); $('#list').scrollIntoView({behavior: calm ? 'auto' : 'smooth'}); }; $('#years').append(b);
 });
 filter('All');
+
+// Peta paw: satu jejak per kucing, per tahun
+for (let y = first; y <= 2026; y++) {
+ const row = el('div'), paws = el('span');
+ for (const c of CATS.filter(c => c.year === y)) {
+  const b = el('button', '', `🐾 ${c.name}`); b.onclick = () => goTo(c.id); paws.append(b);
+ }
+ if (!paws.children.length) paws.append(el('i', '', 'No cards yet'));
+ row.append(el('b', '', String(y)), paws); $('.map').append(row);
+}
+$('#pawMap').open = !small.matches;
+// Total paw hanya membaca counter yang sudah ada
+function tally() {
+ const total = CATS.reduce((n, c) => n + (window.pawStats ? window.pawStats.get(c.id).paws || 0 : 0), 0);
+ $('#tally').textContent = `${CATS.length} cats · ${CATS[0].year} to ${CATS[CATS.length - 1].year}` + (total ? ` · ${total.toLocaleString('en')} paws` : '');
+}
+tally();
+const tallyWatch = new MutationObserver(tally);
+document.querySelectorAll('.card-tape').forEach(t => tallyWatch.observe(t, {childList: true}));
 
 // Tombol kembali ke atas, muncul setelah judul terlewat
 const up = el('button', 'top', '↑');
